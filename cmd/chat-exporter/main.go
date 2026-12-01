@@ -1,11 +1,13 @@
 package main
 
 import (
+	"bytes"
 	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
 	"os"
+	"unicode/utf8"
 
 	"github.com/TeaShaman-cyber/theseus-chat-exporter-lab/internal/evidence"
 )
@@ -15,8 +17,20 @@ type result struct {
 	Observations []evidence.Observation `json:"observations"`
 }
 
+const maxInputBytes = 8 * 1024 * 1024
+
 func run(in io.Reader, out io.Writer) error {
-	dec := json.NewDecoder(in)
+	raw, err := io.ReadAll(io.LimitReader(in, maxInputBytes+1))
+	if err != nil {
+		return err
+	}
+	if len(raw) > maxInputBytes {
+		return errors.New("offline document exceeds pilot size limit")
+	}
+	if !utf8.Valid(raw) {
+		return errors.New("offline document contains invalid UTF-8")
+	}
+	dec := json.NewDecoder(bytes.NewReader(raw))
 	dec.DisallowUnknownFields()
 	var input []evidence.Observation
 	if err := dec.Decode(&input); err != nil {

@@ -16,6 +16,8 @@ MUTANTS = [
     ("cross-message", EVIDENCE, "identity{o.Source, o.Conversation, o.Message}", 'identity{o.Source, o.Conversation, ""}'),
     ("ignore-conflict", EVIDENCE, "previous != o.Text", "previous == o.Text"),
     ("duplicate-output", EVIDENCE, "continue", "result = append(result, o); continue"),
+    ("skip-utf8-validation", CLI, "!utf8.Valid(raw)", "!utf8.Valid([]byte{})"),
+    ("skip-input-size", CLI, "len(raw) > maxInputBytes", "len(raw) < 0"),
     ("false-completeness", CLI, 'Coverage: "unknown"', 'Coverage: "complete"'),
 ]
 
