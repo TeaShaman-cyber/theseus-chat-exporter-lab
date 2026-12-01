@@ -1,0 +1,33 @@
+package fixture
+import ("os"; "path/filepath"; "net/http"; "context"; "reflect"; "io")
+func checkedRename(dir string) {
+ p:=filepath.Join(dir,"target")
+ if _,err:=os.Stat(p);err!=nil { _=os.Rename(p+".tmp",p) }
+}
+func unrelatedRename(dir string) {
+ p:=filepath.Join(dir,"target"); q:=filepath.Join(dir,"other")
+ if _,err:=os.Stat(p);err!=nil { _=os.Rename(q+".tmp",q) }
+}
+func temporary(dir string) { p:=filepath.Join(dir,"target"); _=os.WriteFile(p+".tmp",nil,0600) }
+func uniqueTemporary(dir string) { f,err:=os.CreateTemp(dir,"tmp-*"); if err==nil {f.Close()} }
+func closeGood(c *http.Client, r *http.Request) {
+ resp,err:=c.Do(r);if err!=nil{return};defer resp.Body.Close()
+}
+func closeMissing(c *http.Client, r *http.Request) {
+ resp,err:=c.Do(r);if err!=nil{return};_ = resp.StatusCode
+}
+func closeOther(c *http.Client, r *http.Request, other *http.Response) {
+ resp,err:=c.Do(r);if err!=nil{return};_ = resp.StatusCode;other.Body.Close()
+}
+
+func cancelGood(ctx context.Context) { _,cancel:=context.WithCancel(ctx); defer cancel() }
+func cancelOther(ctx context.Context, other context.CancelFunc) { _,cancel:=context.WithCancel(ctx); _=cancel; defer other() }
+func deprecated(v reflect.Value) { _=v.InterfaceData() }
+func notDeprecated(v reflect.Value) { _=v.Kind() }
+func cancelCaptured(ctx context.Context) { _,cancel:=context.WithCancel(ctx); defer cancel(); go func(){cancel()}() }
+func cancelExplicit(ctx context.Context) { _,cancel:=context.WithCancel(ctx); cancel() }
+func closeConditional(c *http.Client, r *http.Request, keep bool) {
+ resp,err:=c.Do(r);if err!=nil{return};if keep{return};resp.Body.Close()
+}
+func readIgnored(r io.Reader) { data,_:=io.ReadAll(r); _=len(data) }
+func readChecked(r io.Reader) error { _,err:=io.ReadAll(r);return err }

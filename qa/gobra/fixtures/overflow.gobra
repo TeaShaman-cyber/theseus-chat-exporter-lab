@@ -1,0 +1,6 @@
+package badoverflow
+
+func overflow() int64 {
+    x := int64(9223372036854775807)
+    return x + 1
+}

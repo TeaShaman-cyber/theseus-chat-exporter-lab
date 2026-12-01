@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+cd "$(git rev-parse --show-toplevel)"
+if [ "${GITHUB_ACTIONS:-}" = true ]; then
+  : "${SPECD_DIFF_BASE:?CI requires an explicit SpecD diff base SHA}"
+fi
+CLI=tools/specd/node_modules/.bin/specd
+test "$("$CLI" --version)" = 0.2.0
+node -e 'if (require("./tools/specd/node_modules/@specd/schema-std/package.json").version !== "0.1.1") process.exit(1)'
+"$CLI" --config specd.yaml spec validate --all
+python3 -B tools/specd/check-changes.py
+if [ -n "${SPECD_DIFF_BASE:-}" ]; then
+  python3 -B tools/specd/check-diff.py "$SPECD_DIFF_BASE"
+fi

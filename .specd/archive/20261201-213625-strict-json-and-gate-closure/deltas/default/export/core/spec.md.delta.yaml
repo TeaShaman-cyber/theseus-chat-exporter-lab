@@ -1,0 +1,2 @@
+- op: no-op
+  description: Enforce existing evidence identity and deterministic QA requirements.
