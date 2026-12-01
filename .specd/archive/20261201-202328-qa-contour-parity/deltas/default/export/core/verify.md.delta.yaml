@@ -1,0 +1,2 @@
+- op: no-op
+  description: Strengthen verification of the existing contract without changing application semantics.

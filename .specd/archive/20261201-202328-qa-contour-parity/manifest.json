@@ -1,0 +1,224 @@
+{
+  "name": "qa-contour-parity",
+  "createdAt": "2026-12-01T20:23:28.144Z",
+  "description": "Issue #1 deterministic QA transfer and initial go.mod traceability",
+  "schema": {
+    "name": "schema-std",
+    "version": 1
+  },
+  "specIds": [
+    "default:export/core"
+  ],
+  "artifacts": [
+    {
+      "type": "proposal",
+      "optional": false,
+      "requires": [],
+      "state": "complete",
+      "files": [
+        {
+          "key": "proposal",
+          "filename": "proposal.md",
+          "state": "complete",
+          "validatedHash": "sha256:3cce0b5f429f4af9bf3997640f701bbce346dbc5cf03a9e43782e111f3deb5a7"
+        }
+      ]
+    },
+    {
+      "type": "specs",
+      "optional": false,
+      "requires": [
+        "proposal"
+      ],
+      "state": "complete",
+      "files": [
+        {
+          "key": "default:export/core",
+          "filename": "deltas/default/export/core/spec.md.delta.yaml",
+          "state": "complete",
+          "validatedHash": "sha256:b37d7e81664d62804ebe47aed5bf696cb0cbff89b6e9f375c65ee85542ef04b6"
+        }
+      ]
+    },
+    {
+      "type": "verify",
+      "optional": false,
+      "requires": [
+        "specs"
+      ],
+      "state": "complete",
+      "files": [
+        {
+          "key": "default:export/core",
+          "filename": "deltas/default/export/core/verify.md.delta.yaml",
+          "state": "complete",
+          "validatedHash": "sha256:b37d7e81664d62804ebe47aed5bf696cb0cbff89b6e9f375c65ee85542ef04b6"
+        }
+      ]
+    },
+    {
+      "type": "design",
+      "optional": false,
+      "requires": [
+        "proposal",
+        "specs",
+        "verify"
+      ],
+      "state": "complete",
+      "files": [
+        {
+          "key": "design",
+          "filename": "design.md",
+          "state": "complete",
+          "validatedHash": "sha256:0b47224d3f8aba3119d160158f7d413c6775e172486f82d52f088f1d7f8bfdc3"
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "optional": false,
+      "requires": [
+        "specs",
+        "design"
+      ],
+      "state": "complete",
+      "files": [
+        {
+          "key": "tasks",
+          "filename": "tasks.md",
+          "state": "complete",
+          "validatedHash": "sha256:00f595ce8a70b35bdd2ed4c14382642a989e4568f52acf422561f7a90cdece57"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "type": "created",
+      "at": "2026-12-01T20:23:28.144Z",
+      "by": {
+        "name": "Theseus research agent",
+        "email": "theseus-research-agent@users.noreply.github.com"
+      },
+      "specIds": [
+        "default:export/core"
+      ],
+      "schemaName": "schema-std",
+      "schemaVersion": 1
+    },
+    {
+      "type": "artifacts-synced",
+      "at": "2026-12-01T20:23:28.173Z",
+      "by": {
+        "name": "specd",
+        "email": "system@getspecd.dev"
+      },
+      "typesAdded": [
+        "proposal",
+        "specs",
+        "verify",
+        "design",
+        "tasks"
+      ],
+      "typesRemoved": [],
+      "filesAdded": [
+        {
+          "type": "proposal",
+          "key": "proposal"
+        },
+        {
+          "type": "specs",
+          "key": "default:export/core"
+        },
+        {
+          "type": "verify",
+          "key": "default:export/core"
+        },
+        {
+          "type": "design",
+          "key": "design"
+        },
+        {
+          "type": "tasks",
+          "key": "tasks"
+        }
+      ],
+      "filesRemoved": []
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-12-01T20:23:28.686Z",
+      "by": {
+        "name": "Theseus research agent",
+        "email": "theseus-research-agent@users.noreply.github.com"
+      },
+      "from": "drafting",
+      "to": "designing"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-12-01T20:23:31.151Z",
+      "by": {
+        "name": "Theseus research agent",
+        "email": "theseus-research-agent@users.noreply.github.com"
+      },
+      "from": "designing",
+      "to": "ready"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-12-01T20:23:31.676Z",
+      "by": {
+        "name": "Theseus research agent",
+        "email": "theseus-research-agent@users.noreply.github.com"
+      },
+      "from": "ready",
+      "to": "implementing"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-12-01T20:25:06.603Z",
+      "by": {
+        "name": "Theseus research agent",
+        "email": "theseus-research-agent@users.noreply.github.com"
+      },
+      "from": "implementing",
+      "to": "verifying"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-12-01T20:25:07.111Z",
+      "by": {
+        "name": "Theseus research agent",
+        "email": "theseus-research-agent@users.noreply.github.com"
+      },
+      "from": "verifying",
+      "to": "done"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-12-01T20:25:07.674Z",
+      "by": {
+        "name": "Theseus research agent",
+        "email": "theseus-research-agent@users.noreply.github.com"
+      },
+      "from": "done",
+      "to": "archivable"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-12-01T20:25:08.112Z",
+      "by": {
+        "name": "Theseus research agent",
+        "email": "theseus-research-agent@users.noreply.github.com"
+      },
+      "from": "archivable",
+      "to": "archiving"
+    }
+  ],
+  "archivedAt": "2026-12-01T20:25:08.149Z",
+  "archivedBy": {
+    "name": "Theseus research agent",
+    "email": "theseus-research-agent@users.noreply.github.com"
+  }
+}

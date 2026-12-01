@@ -21,7 +21,7 @@ jobs:
           cache: false
       - run: test -z "$(gofmt -l cmd internal)"
       - run: go vet ./...
-      - run: go test -race -coverprofile=coverage.out ./...
+      - run: go test -race -coverpkg=./... -coverprofile=coverage.out ./...
       - run: go test ./internal/evidence -run '^$' -fuzz FuzzReconcileIdempotent -fuzztime 5s
       - run: python3 qa/crap.py coverage.out crap.csv
       - run: python3 qa/mutate.py
@@ -40,12 +40,15 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
       - run: ./tools/specd/install
       - run: ./tools/dev/specd-check
+        env:
+          SPECD_DIFF_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
   sonar-advisory:
     if: github.repository == 'TeaShaman-cyber/theseus-chat-exporter-lab' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-24.04
@@ -63,7 +66,7 @@ jobs:
         with:
           go-version-file: go.mod
           cache: false
-      - run: go test -coverprofile=coverage.out ./...
+      - run: go test -coverpkg=./... -coverprofile=coverage.out ./...
       - uses: SonarSource/sonarqube-auth-action@b372e2c2930aadfcc4f4399446da1e12772709ad
         id: auth
         with:
@@ -74,3 +77,25 @@ jobs:
           SONAR_TOKEN: ${{ steps.auth.outputs.sonar-token }}
         with:
           args: -Dsonar.scm.revision=${{ github.event.pull_request.head.sha || github.sha }}
+  codegraph:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff
+        with:
+          go-version-file: go.mod
+          cache: false
+      - run: qa/install-graph-tools.sh
+      - run: qa/codegraph/run.sh "$RUNNER_TEMP/graph"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: codegraph-${{ github.event.pull_request.head.sha || github.sha }}
+          path: ${{ runner.temp }}/graph/
+          if-no-files-found: error
+          retention-days: 7

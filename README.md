@@ -9,3 +9,5 @@ Reference research: [Session Search #251](https://github.com/TeaShaman-cyber/the
 See [core specification](specs/export/core/spec.md), [verification](specs/export/core/verify.md) and [QA](qa/README.md).
 
 Apache-2.0 covers our code and documentation, not private conversation data or third-party source material. Never commit actual exports or credentials.
+
+Reusable QA source adapted from Brain CLI is retained under its MIT notice in [qa/LICENSE-MIT-BrainCLI](qa/LICENSE-MIT-BrainCLI). See the [QA source and coverage map](qa/CONTOUR.md) for precise donor revisions and applicability.

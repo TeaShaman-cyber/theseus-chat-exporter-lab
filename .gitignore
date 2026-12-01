@@ -11,3 +11,5 @@ specd.local.yaml
 *.jsonl
 data/
 exports/
+__pycache__/
+*.olean
