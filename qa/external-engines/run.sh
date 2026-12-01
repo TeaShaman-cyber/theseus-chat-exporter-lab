@@ -48,6 +48,7 @@ elif [[ "$mode" == goprove || "$mode" == goprove-compat ]]; then
  else
   GOBIN="$base/bin" go install github.com/ahmedaabouzied/goprove/cmd/goprove@503c984e3e8f9bf75fd7bf6ebe6dca47ee68395b
  fi
+ (cd "$tool_dir" && python3 -B -m unittest test_check_goprove)
  go version -m "$base/bin/goprove" > "$out/version.txt"
  for arm in fixture source; do
   set +e
@@ -56,8 +57,7 @@ elif [[ "$mode" == goprove || "$mode" == goprove-compat ]]; then
   set -e
   echo "$rc" > "$out/$arm-exit.txt"
   cat "$out/$arm.txt"
-  [[ "$rc" == 0 || "$rc" == 1 ]]
-  grep -E '^ Summary: [0-9]+ bugs, [0-9]+ warnings\.' "$out/$arm.txt"
+  python3 -B "$tool_dir/check_goprove.py" "$arm" "$rc" "$out/$arm.txt"
  done
 else exit 2
 fi
