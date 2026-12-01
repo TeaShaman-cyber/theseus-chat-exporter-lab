@@ -1,0 +1,44 @@
+package loops
+
+requires 0 <= n && n <= 9223372036854775807
+ensures result == n
+func counted(n int64) (result int64) {
+    i := int64(0)
+    invariant 0 <= i && i <= n && i <= 9223372036854775807
+    for i < n {
+        i = i + 1
+    }
+    return i
+}
+
+// Post-increment guard, as in Go SSA range lowering.
+// A failing guard exits before the next iteration.
+requires 0 <= n && n <= 9223372036854775807
+ensures result == n
+func postGuard(n int64) (result int64) {
+    i := int64(-1)
+    invariant -1 <= i && i < 9223372036854775807
+    invariant i < n && n <= 9223372036854775807
+    for {
+        i = i + 1
+        if i >= n {
+            return i
+        }
+    }
+}
+
+// A simple relational invariant. No multiplication or heap assumption.
+requires 0 <= n && n <= 9223372036854775807
+ensures x == n && y == 0
+func complementary(n int64) (x int64, y int64) {
+    x = 0
+    y = n
+    invariant 0 <= x && x <= n && x <= 9223372036854775807
+    invariant 0 <= y && y <= n && y <= 9223372036854775807
+    invariant x + y == n
+    for x < n {
+        x = x + 1
+        y = y - 1
+    }
+    return
+}

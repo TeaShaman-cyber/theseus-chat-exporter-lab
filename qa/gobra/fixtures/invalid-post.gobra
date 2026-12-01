@@ -1,0 +1,7 @@
+package badpost
+
+requires 0 <= n
+ensures result == n
+func wrongPost(n int64) (result int64) {
+    return 0
+}

@@ -99,3 +99,58 @@ jobs:
           path: ${{ runner.temp }}/graph/
           if-no-files-found: error
           retention-days: 7
+  external-engines:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    needs: codegraph
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [codeql, goprove-compat]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff
+        with:
+          go-version-file: go.mod
+          cache: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: codegraph-${{ github.event.pull_request.head.sha || github.sha }}
+          path: ${{ runner.temp }}/graph
+      - run: qa/external-engines/run.sh "${{ matrix.engine }}"
+      - if: matrix.engine == 'codeql'
+        run: python3 qa/external-engines/compare_exporter.py "$RUNNER_TEMP/graph" "$RUNNER_TEMP/external-codeql/evidence" "$RUNNER_TEMP/external-codeql/evidence/comparison.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: external-${{ matrix.engine }}-${{ github.event.pull_request.head.sha || github.sha }}
+          path: ${{ runner.temp }}/external-${{ matrix.engine }}/evidence
+          if-no-files-found: error
+          retention-days: 7
+  gobra:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    needs: codegraph
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: codegraph-${{ github.event.pull_request.head.sha || github.sha }}
+          path: ${{ runner.temp }}/graph
+      - run: |
+          grep -Fx "source_commit=$(git rev-parse HEAD)" "$RUNNER_TEMP/graph/provenance.txt"
+          qa/gobra/run.sh "$RUNNER_TEMP/graph/numeric-report/report.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: gobra-${{ github.event.pull_request.head.sha || github.sha }}
+          path: ${{ runner.temp }}/gobra-evidence
+          if-no-files-found: error
+          retention-days: 7

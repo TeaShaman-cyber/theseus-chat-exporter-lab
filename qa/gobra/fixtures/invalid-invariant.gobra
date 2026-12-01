@@ -1,0 +1,9 @@
+package badinvariant
+
+func wrongInvariant() {
+    i := int64(0)
+    invariant 0 <= i && i <= 2
+    for i < 3 {
+        i++
+    }
+}
