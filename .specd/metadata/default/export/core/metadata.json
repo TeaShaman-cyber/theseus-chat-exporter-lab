@@ -1,0 +1,86 @@
+{
+  "title": "Chat history exporter core contract",
+  "description": "Provide a local, portable, provenance-bearing evidence boundary for later Session Search ingestion. The laboratory does not establish a new authoritative account acquisition route.",
+  "context": [
+    "Provide a local, portable, provenance-bearing evidence boundary for later Session Search ingestion. The laboratory does not establish a new authoritative account acquisition route."
+  ],
+  "rules": [
+    {
+      "requirement": "Offline source boundary",
+      "rules": [
+        "The initial implementation MUST consume only explicitly supplied local artifacts or synthetic fixtures. It MUST NOT contact a provider, obtain credentials, automate a web UI, or write a production corpus."
+      ]
+    },
+    {
+      "requirement": "Evidence identity and incompleteness",
+      "rules": [
+        "Every accepted observation MUST carry a source identifier, conversation identifier and message identifier when known. Unknown identity or incomplete coverage MUST remain explicit and MUST NOT be promoted to authoritative complete history. Exact duplicate observations MUST NOT multiply logical messages; conflicting observations MUST NOT be silently overwritten."
+      ]
+    },
+    {
+      "requirement": "Reproducible verification",
+      "rules": [
+        "Changes MUST have requirement-linked verification. Go tests, race detector, vet, mutation witnesses and advisory CRAP reports MUST distinguish measured results from unknowns. Sonar analysis MUST NOT be claimed successful merely because configuration exists."
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "requirement": "Offline source boundary",
+      "name": "Synthetic artifact supplied",
+      "given": [
+        "a synthetic local artifact"
+      ],
+      "when": [
+        "offline processing runs"
+      ],
+      "then": [
+        "no provider access or production corpus write occurs"
+      ]
+    },
+    {
+      "requirement": "Evidence identity and incompleteness",
+      "name": "Repeated observation",
+      "given": [
+        "two identical observations of one message"
+      ],
+      "when": [
+        "observations are reconciled"
+      ],
+      "then": [
+        "the logical message is not duplicated"
+      ]
+    },
+    {
+      "requirement": "Evidence identity and incompleteness",
+      "name": "Conflicting or missing evidence",
+      "given": [
+        "conflicting observations or missing identity"
+      ],
+      "when": [
+        "evidence is evaluated"
+      ],
+      "then": [
+        "uncertainty remains explicit and no authoritative complete history is asserted"
+      ]
+    },
+    {
+      "requirement": "Reproducible verification",
+      "name": "An analysis was not executed",
+      "given": [
+        "a configured but unexecuted QA tool"
+      ],
+      "when": [
+        "a receipt is produced"
+      ],
+      "then": [
+        "the result is not described as passing"
+      ]
+    }
+  ],
+  "contentHashes": {
+    "spec.md": "sha256:385c181a8195755f08b1616fd2ded6327a73f3f2f02aecbfd97abd4c7d98fc4c",
+    "verify.md": "sha256:347380d08c1ab212e9889e47c6de41dc389f5b71986642ad8fb9ab18da0f326e"
+  },
+  "generatedBy": "core"
+}

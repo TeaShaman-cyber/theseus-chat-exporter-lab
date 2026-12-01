@@ -14,6 +14,6 @@
 - [x] 2.1 Run Go vet, race tests, coverage, advisory CRAP and isolated mutation witnesses.
       qa/mutate.py
       (Req: Reproducible verification)
-- [ ] 2.2 Verify native SpecD and hosted CI status without claiming unexecuted analysis.
+- [x] 2.2 Verify native SpecD and hosted CI status without claiming unexecuted analysis.
       .github/workflows/qa.yml
       (Req: Reproducible verification)
