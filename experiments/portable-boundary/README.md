@@ -29,3 +29,17 @@ Observed on exe.dev: two identical ZIPs, sha256 59a32a062fc5558b99564dba89e980ca
 - The intended future acquisition contract is changed-conversation identity, immutable raw evidence and provenance, explicit incomplete coverage, overlap/reconciliation, then existing verified inbox/ingest/generation. Do not advance source checkpoints on delivery alone.
 - For already supplied local snapshots, CoS's shard/revision model is the stronger design reference. Bridge-style positional evidence stays in isolated snapshot namespaces. Never infer provider IDs from text/position or label an unobserved branch as absent.
 - This program hardcodes a synthetic fixture; it is not a real-data adapter, collector, robust ZIP validator or new corpus admission contract. Before any real-data adapter: strict UTF-8/JSON, duplicate keys and surrogate handling, bounded input, revision/conflict/gap semantics, safe assets, provenance verification, acceptance/reconciliation tests. No account access, no private data, no production ingestion.
+
+## Local snapshot adapter (second experiment)
+
+The adapter accepts **manually prepared, explicitly supplied** local JSON; it does not read a live account, automate UI, or parse native CoS/Bridge files. The wire format is intentionally narrow:
+
+```json
+{"title":"Local snapshot","messages":[{"index":1,"role":"user","content":"Example"},{"index":2,"role":"assistant","content":"Reply"}]}
+```
+
+From this directory run `go run . INPUT.json OUTPUT.zip` (Go 1.27.3). Output must not exist; the tool writes a private new file, not a crash-atomic transaction. Use a user-controlled private output directory. Input is bounded to 8 MiB. JSON keys, Unicode, types, field presence, roles and consecutive indices are checked; unknown fields fail closed. Empty text and exact whitespace are retained. The source bytes and their SHA256 are preserved. Identical bytes produce identical archives, but different snapshots have isolated identities: do not infer cross-snapshot reconciliation, branch relationships, timestamps, attachment completeness or provider identity. Never send local real-history output to GitHub/CI.
+
+The independent synthetic integration uses the same pinned Session Search importer as the first witness. Three ordinary dialogue occurrences produce three FTS rows; in a second edge fixture, three stored occurrences (unknown role, empty text, whitespace) produce two FTS rows. This distinguishes preservation from search indexing. Tampering fails. New fixture ZIP SHA256: 58e883299b2f91deaebb1967ccdc29c84675ddc6608f0ebdce07ed0854c010ea; input SHA unchanged. Local Go tests/race/vet, 87.0% statement coverage, 8/8 curated mutants killed and a 5s fuzz run (88,303 executions). Advisory CRAP maximum 10 (decode, 100% statement coverage); main 0% coverage, CRAP 6. These are nested experiment results, not production module results. No abstract whole-module proof claimed.
+
+Reproduce with `./run.sh` and `python3 mutate.py`. Native CoS shard/revision adapter, attachment custody, crash-atomic output, full corpus acceptance/reconciliation, and a permissible acquisition channel are still open. The old hardcoded-fixture receipt above is historical.

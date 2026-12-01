@@ -30,6 +30,15 @@ jobs:
       - run: go test ./internal/evidence -run '^$' -fuzz FuzzReconcileIdempotent -fuzztime 5s
       - run: python3 qa/crap.py coverage.out crap.csv
       - run: python3 qa/mutate.py
+      - name: Offline snapshot experiment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd experiments/portable-boundary
+          test -z "$(gofmt -l .)"
+          ./run.sh
+          python3 mutate.py
+          go test -run '^$' -fuzz FuzzPack -fuzztime 5s -parallel 2
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: go-qa-${{ github.event.pull_request.head.sha || github.sha }}
