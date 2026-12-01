@@ -16,6 +16,10 @@ MUTANTS = [
     ("cross-message", EVIDENCE, "identity{o.Source, o.Conversation, o.Message}", 'identity{o.Source, o.Conversation, ""}'),
     ("ignore-conflict", EVIDENCE, "previous != o.Text", "previous == o.Text"),
     ("duplicate-output", EVIDENCE, "continue", "result = append(result, o); continue"),
+    ("skip-utf8-validation", CLI, "jsontext.AllowInvalidUTF8(false)", "jsontext.AllowInvalidUTF8(true)"),
+    ("allow-duplicate-keys", CLI, "jsontext.AllowDuplicateNames(false)", "jsontext.AllowDuplicateNames(true)"),
+    ("allow-unknown-keys", CLI, "jsonv2.RejectUnknownMembers(true)", "jsonv2.RejectUnknownMembers(false)"),
+    ("skip-input-size", CLI, "len(raw) > maxInputBytes", "len(raw) < 0"),
     ("false-completeness", CLI, 'Coverage: "unknown"', 'Coverage: "complete"'),
 ]
 
