@@ -8,6 +8,6 @@
 - [x] 1.2 Fail-closed CI base and GoProve receipt gates, including negative controls.
       tools/dev/specd-check
       (Req: Reproducible verification)
-- [ ] 1.3 Run implementation-head hosted QA before archiving.
+- [x] 1.3 Run implementation-head hosted QA before archiving.
       cmd/chat-exporter/main_test.go
       (Req: Reproducible verification)
