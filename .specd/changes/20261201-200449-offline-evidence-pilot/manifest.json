@@ -1,0 +1,179 @@
+{
+  "name": "offline-evidence-pilot",
+  "createdAt": "2026-12-01T20:04:49.078Z",
+  "description": "Offline synthetic evidence reconciliation and QA witness",
+  "schema": {
+    "name": "schema-std",
+    "version": 1
+  },
+  "specIds": [
+    "default:export/core"
+  ],
+  "artifacts": [
+    {
+      "type": "proposal",
+      "optional": false,
+      "requires": [],
+      "state": "complete",
+      "files": [
+        {
+          "key": "proposal",
+          "filename": "proposal.md",
+          "state": "complete",
+          "validatedHash": "sha256:f9be9edc963fb3a2563233a94a6f385b218077510e49b6201849183a30ab04c5"
+        }
+      ]
+    },
+    {
+      "type": "specs",
+      "optional": false,
+      "requires": [
+        "proposal"
+      ],
+      "state": "complete",
+      "files": [
+        {
+          "key": "default:export/core",
+          "filename": "deltas/default/export/core/spec.md.delta.yaml",
+          "state": "complete",
+          "validatedHash": "sha256:66b1f6c74fb4eaff82238e820a0b93abccb965e21a0984aa9493d008f3439007"
+        }
+      ]
+    },
+    {
+      "type": "verify",
+      "optional": false,
+      "requires": [
+        "specs"
+      ],
+      "state": "complete",
+      "files": [
+        {
+          "key": "default:export/core",
+          "filename": "deltas/default/export/core/verify.md.delta.yaml",
+          "state": "complete",
+          "validatedHash": "sha256:66b1f6c74fb4eaff82238e820a0b93abccb965e21a0984aa9493d008f3439007"
+        }
+      ]
+    },
+    {
+      "type": "design",
+      "optional": false,
+      "requires": [
+        "proposal",
+        "specs",
+        "verify"
+      ],
+      "state": "complete",
+      "files": [
+        {
+          "key": "design",
+          "filename": "design.md",
+          "state": "complete",
+          "validatedHash": "sha256:259d9725820773ab7c28d5ca672957a9b988ce8ac5fa5088e284b5247f22806a"
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "optional": false,
+      "requires": [
+        "specs",
+        "design"
+      ],
+      "state": "complete",
+      "files": [
+        {
+          "key": "tasks",
+          "filename": "tasks.md",
+          "state": "complete",
+          "validatedHash": "sha256:f1c004000846f19ad98cc15f7295d3fb6e63c4a0f70d817bb45e69dfc9e3d6ec"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "type": "created",
+      "at": "2026-12-01T20:04:49.078Z",
+      "by": {
+        "name": "Theseus research agent",
+        "email": "theseus-research-agent@users.noreply.github.com"
+      },
+      "specIds": [
+        "default:export/core"
+      ],
+      "schemaName": "schema-std",
+      "schemaVersion": 1
+    },
+    {
+      "type": "artifacts-synced",
+      "at": "2026-12-01T20:04:49.103Z",
+      "by": {
+        "name": "specd",
+        "email": "system@getspecd.dev"
+      },
+      "typesAdded": [
+        "proposal",
+        "specs",
+        "verify",
+        "design",
+        "tasks"
+      ],
+      "typesRemoved": [],
+      "filesAdded": [
+        {
+          "type": "proposal",
+          "key": "proposal"
+        },
+        {
+          "type": "specs",
+          "key": "default:export/core"
+        },
+        {
+          "type": "verify",
+          "key": "default:export/core"
+        },
+        {
+          "type": "design",
+          "key": "design"
+        },
+        {
+          "type": "tasks",
+          "key": "tasks"
+        }
+      ],
+      "filesRemoved": []
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-12-01T20:05:31.087Z",
+      "by": {
+        "name": "Theseus research agent",
+        "email": "theseus-research-agent@users.noreply.github.com"
+      },
+      "from": "drafting",
+      "to": "designing"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-12-01T20:06:07.444Z",
+      "by": {
+        "name": "Theseus research agent",
+        "email": "theseus-research-agent@users.noreply.github.com"
+      },
+      "from": "designing",
+      "to": "ready"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-12-01T20:06:07.820Z",
+      "by": {
+        "name": "Theseus research agent",
+        "email": "theseus-research-agent@users.noreply.github.com"
+      },
+      "from": "ready",
+      "to": "implementing"
+    }
+  ]
+}

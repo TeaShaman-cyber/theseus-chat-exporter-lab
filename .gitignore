@@ -1,0 +1,13 @@
+node_modules/
+coverage.out
+crap.csv
+reports/
+.scannerwork/
+.specd/config/log/
+.specd/config/graph/
+specd.local.yaml
+*.local.json
+*.zip
+*.jsonl
+data/
+exports/

@@ -1,0 +1,3 @@
+# Agent instructions
+
+Read specs/export/core/spec.md and verify.md before changes. Issue-first for substantial work. Use native SpecD 0.2.0 from tools/specd, schema-std 0.1.1; compile context, create change, complete and validate artifacts, and use CLI lifecycle transitions before implementation. Do not fabricate lifecycle state. TDD, exact-head QA, no silent data loss, no guessed identity. CRAP is advisory. Preserve raw provenance; derived snapshots are not canonical history. No live account access or automated extraction without separate authorization and policy review. No real histories in Git or CI.
