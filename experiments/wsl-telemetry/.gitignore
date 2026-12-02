@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+telemetry-*/
+*.duckdb
+*.duckdb.wal
+*.parquet
+observation.json
