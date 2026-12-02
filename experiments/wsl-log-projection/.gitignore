@@ -1,0 +1,7 @@
+__pycache__/
+.venv/
+snapshot-*/
+*.duckdb
+*.duckdb.wal
+*.parquet
+observation.json
