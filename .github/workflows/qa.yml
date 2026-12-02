@@ -38,6 +38,7 @@ jobs:
           (cd experiments/wsl-schema && PYTHONPATH=../wsl-semantic ../../.venv-wsl-semantic/bin/python -m unittest -v test_schema_static)
           (cd experiments/wsl-search && PYTHONPATH=../wsl-semantic ../../.venv-wsl-semantic/bin/python -m unittest -v test_search_static)
           (cd experiments/wsl-web-search && PYTHONPATH=../wsl-semantic:../wsl-search ../../.venv-wsl-semantic/bin/python -m unittest -v test_web_search_static)
+          (cd experiments/wsl-telemetry && ../../.venv-wsl-semantic/bin/python -m unittest -v test_telemetry)
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: go-qa-${{ github.event.pull_request.head.sha || github.sha }}

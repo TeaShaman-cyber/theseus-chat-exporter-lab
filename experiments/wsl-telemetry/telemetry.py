@@ -2,12 +2,14 @@ import datetime
 import hashlib
 import json
 import pathlib
+import re
 import subprocess
 import sys
 import duckdb
 
 GROUPS=('ChatGPT','codex')
-META=('schema_version','observed_at','package_version','mem_total_kib','mem_available_kib','scan_unreadable')
+GROUP_NAMES={name.encode('ascii'):name for name in GROUPS}
+META=('schema_version','observed_at','package_version','mem_total_kib','mem_available_kib','scan_unreadable','capture_sha256')
 GROUP_COLUMNS=('name','process_count','rss_readable','rss_kib','pss_readable','pss_kib')
 
 def summarize(observations):
@@ -38,12 +40,14 @@ def kib_field(path, key):
                     return None
                 n=int(parts[0])
                 return n if n>=0 else None
-    except (OSError,ValueError):
+    except (OSError,ValueError,UnicodeError):
         pass
     return None
 
-def capture():
-    proc=pathlib.Path('/proc')
+def source_digest():
+    return hashlib.sha256(pathlib.Path(__file__).read_bytes()).hexdigest()
+
+def capture(proc=pathlib.Path('/proc')):
     rows=[]
     unreadable=0
     observed_at=datetime.datetime.now(datetime.timezone.utc).isoformat()
@@ -51,39 +55,53 @@ def capture():
         if not path.name.isdecimal():
             continue
         try:
-            name=(path/'comm').read_text().strip()
+            raw_name=(path/'comm').read_bytes().removesuffix(b'\n')
         except OSError:
             unreadable+=1
             continue
-        if name not in GROUPS:
+        if raw_name not in GROUP_NAMES:
             continue
+        name=GROUP_NAMES[raw_name]
         rss=kib_field(path/'status','VmRSS')
         pss=kib_field(path/'smaps_rollup','Pss')
         try:
-            if (path/'comm').read_text().strip()!=name:
+            if (path/'comm').read_bytes().removesuffix(b'\n')!=raw_name:
                 rss=pss=None
         except OSError:
             rss=pss=None
         rows.append((name,rss,pss))
     mem=proc/'meminfo'
-    return dict(schema_version=1,observed_at=observed_at,
+    return dict(schema_version=2,observed_at=observed_at,
         package_version=subprocess.check_output(['dpkg-query','-W','-f='+chr(36)+'{Version}','chatgpt'],text=True).strip(),
         mem_total_kib=kib_field(mem,'MemTotal'),
         mem_available_kib=kib_field(mem,'MemAvailable'),
-        scan_unreadable=unreadable,groups=summarize(rows))
+        scan_unreadable=unreadable,capture_sha256=source_digest(),groups=summarize(rows))
 
 def canonical(obj):
     return json.dumps(obj,sort_keys=True,ensure_ascii=True,separators=(',',':'),allow_nan=False).encode()+b'\n'
 
+def unique_object(pairs):
+    result={}
+    for key,value in pairs:
+        if key in result:
+            raise ValueError('duplicate JSON member: '+key)
+        result[key]=value
+    return result
+
+def load_observation(path):
+    return json.loads(path.read_text(encoding='utf-8'),object_pairs_hook=unique_object)
+
 def validate(obs):
-    if set(obs)-set(META)-{'groups'} or not set(META[:-1])<=set(obs) or 'groups' not in obs:
+    if set(obs)-set(META)-{'groups'} or not (set(META)-{'scan_unreadable'})<=set(obs) or 'groups' not in obs:
         raise ValueError('invalid observation fields')
-    if obs['schema_version']!=1:
+    if type(obs['schema_version']) is not int or obs['schema_version']!=2:
         raise ValueError('invalid schema')
     if not isinstance(obs['observed_at'],str) or not isinstance(obs['package_version'],str):
         raise ValueError('invalid provenance')
+    if not isinstance(obs['capture_sha256'],str) or not re.fullmatch(r'[0-9a-f]{64}',obs['capture_sha256']):
+        raise ValueError('invalid capture identity')
     meta=tuple(obs.get(key) for key in META)
-    for value in meta[3:]:
+    for value in meta[3:6]:
         if value is not None and (type(value) is not int or value<0):
             raise ValueError('invalid metadata metric')
     if meta[3] is not None and meta[4] is not None and meta[4]>meta[3]:
@@ -116,9 +134,9 @@ def publish(observation,out):
     try:
         db.execute('SET threads=1')
         db.execute("SET memory_limit='256MB'")
-        db.execute('CREATE TABLE sample(schema_version INTEGER,observed_at VARCHAR,package_version VARCHAR,mem_total_kib BIGINT,mem_available_kib BIGINT,scan_unreadable BIGINT)')
+        db.execute('CREATE TABLE sample(schema_version INTEGER,observed_at VARCHAR,package_version VARCHAR,mem_total_kib BIGINT,mem_available_kib BIGINT,scan_unreadable BIGINT,capture_sha256 VARCHAR NOT NULL)')
         db.execute('CREATE TABLE process_groups(name VARCHAR PRIMARY KEY,process_count BIGINT,rss_readable BIGINT,rss_kib BIGINT,pss_readable BIGINT,pss_kib BIGINT)')
-        db.execute('INSERT INTO sample VALUES (?,?,?,?,?,?)',meta)
+        db.execute('INSERT INTO sample VALUES (?,?,?,?,?,?,?)',meta)
         db.executemany('INSERT INTO process_groups VALUES (?,?,?,?,?,?)',groups)
         for table in expected:
             file=str(out/(table+'.parquet'))
@@ -133,7 +151,7 @@ def publish(observation,out):
         for table,rows in expected.items():
             if db.execute('SELECT * FROM '+table+' ORDER BY ALL').fetchall()!=rows:
                 raise RuntimeError('database readback mismatch')
-    manifest={'schema_version':1,'scope':'aggregate OS resource counters; no process arguments or profile data','logical_sha256':hashlib.sha256(encoded).hexdigest(),'extractor_sha256':hashlib.sha256(pathlib.Path(__file__).read_bytes()).hexdigest(),'duckdb':duckdb.__version__,'python':sys.version.split()[0],'rows':{k:len(v) for k,v in expected.items()},'parquet_parity':'PASS'}
+    manifest={'schema_version':2,'scope':'aggregate OS resource counters; no process arguments or profile data','logical_sha256':hashlib.sha256(encoded).hexdigest(),'capture_sha256':observation['capture_sha256'],'publisher_sha256':source_digest(),'duckdb':duckdb.__version__,'python':sys.version.split()[0],'rows':{k:len(v) for k,v in expected.items()},'parquet_parity':'PASS'}
     (out/'manifest.json').write_bytes(canonical(manifest))
     return manifest
 
@@ -141,7 +159,7 @@ def main():
     if len(sys.argv)==3 and sys.argv[1]=='capture':
         obs=capture(); out=sys.argv[2]
     elif len(sys.argv)==4 and sys.argv[1]=='replay':
-        obs=json.loads(pathlib.Path(sys.argv[2]).read_text()); out=sys.argv[3]
+        obs=load_observation(pathlib.Path(sys.argv[2])); out=sys.argv[3]
     else:
         raise SystemExit('usage: telemetry.py capture NEW_DIR | replay OBSERVATION_JSON NEW_DIR')
     print(json.dumps(publish(obs,out),sort_keys=True))

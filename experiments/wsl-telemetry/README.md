@@ -21,13 +21,22 @@ cmp telemetry-first/manifest.json telemetry-replay/manifest.json
 
 Each output directory must be new. It holds a frozen aggregate observation,
 two DuckDB relations (sample and process_groups), matching Parquet tables,
-and a final manifest. The package version relates the observation to a
+and a final manifest. Schema v2 records the capture source SHA-256 inside
+the frozen observation and the replay publisher SHA-256 separately. Duplicate
+JSON members are rejected. Version 1 observations remain unchanged; use the
+original version 1 source (commit b547c5265df4a189f3669b18294931e5dd05e13a)
+for replay of those observations. No provenance is inferred during migration.
+The package version relates the observation to a
 separate package inventory. No generated observations belong in Git.
 
 ## Verification
 
 The exact extractor and test source passed four synthetic tests in the
-local WSL environment after an initial RED run. A local capture and replay
+local WSL environment after an initial RED run. Review follow-up adds three
+fixtures (exact byte names, duplicate members, required capture identity) and
+assertions about independent capture/publisher identities; all seven passed
+in the hash-pinned QA environment. The existing CI fixture step now includes
+the telemetry tests. A local capture and replay
 produced identical logical SHA-256 and manifest bytes, with independent
 read-only DB readback and bidirectional EXCEPT ALL parity. This tests the
 projection of a fixed observation, not repeatability of a changing runtime.
