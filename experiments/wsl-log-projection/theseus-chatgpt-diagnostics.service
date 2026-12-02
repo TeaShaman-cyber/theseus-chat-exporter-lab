@@ -1,0 +1,10 @@
+[Unit]
+Description=Refresh local ChatGPT desktop diagnostic projection
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/theseus-chatgpt-observatory/log-projection
+ExecStart=%h/theseus-chatgpt-observatory/.venv/bin/python -B -E -s %h/theseus-chatgpt-observatory/log-projection/refresh_diagnostics.py %h/.local/state/codex/logs %h/theseus-chatgpt-observatory/log-projection/warehouse/diagnostics.duckdb
+UMask=0077
+TimeoutStartSec=90
+Nice=10

@@ -5,3 +5,4 @@ snapshot-*/
 *.duckdb.wal
 *.parquet
 observation.json
+warehouse/

@@ -90,6 +90,8 @@ def scan(root):
                 remaining-=len(data)
                 state='stable_read' if (before.st_size,before.st_mtime_ns)==(after.st_size,after.st_mtime_ns) and len(data)==before.st_size else 'changed_during_read'
                 files.append((sid,digest(data),len(data),state))
+                if len(events)+data.count(b'\n')+1>100000:
+                    raise RuntimeError('diagnostic row limit exceeded')
                 lines=data.split(b'\n')
                 for i,line in enumerate(lines[:-1],1):
                     events.append((sid,i,*classify(line+b'\n')))
@@ -123,12 +125,14 @@ def publish(obs,out):
             parquet=str(out/(table+'.parquet'))
             db.execute('COPY (SELECT * FROM '+table+' ORDER BY ALL) TO ? (FORMAT PARQUET, COMPRESSION ZSTD)',[parquet])
             for left,right in ((table,'read_parquet(?)'),('read_parquet(?)',table)):
-                assert db.execute('SELECT count(*) FROM (SELECT * FROM '+left+' EXCEPT ALL SELECT * FROM '+right+')',[parquet]).fetchone()[0]==0
+                if db.execute('SELECT count(*) FROM (SELECT * FROM '+left+' EXCEPT ALL SELECT * FROM '+right+')',[parquet]).fetchone()[0]!=0:
+                    raise RuntimeError('parquet parity mismatch')
         db.execute("CREATE VIEW errors AS SELECT * FROM events WHERE severity IN ('ERROR','FATAL')")
         db.execute('CHECKPOINT')
     with duckdb.connect(str(out/'diagnostics.duckdb'),read_only=True) as db:
         for table,values in rows.items():
-            assert db.execute('SELECT * FROM '+table+' ORDER BY source_id'+(',line_no' if table=='events' else '')).fetchall()==[tuple(v) for v in values]
+            if db.execute('SELECT * FROM '+table+' ORDER BY source_id'+(',line_no' if table=='events' else '')).fetchall()!=[tuple(v) for v in values]:
+                raise RuntimeError('database readback mismatch')
     manifest={'schema_version':1,'source_code_sha256':digest(pathlib.Path(__file__).read_bytes()),'logical_sha256':digest(frozen),'duckdb':duckdb.__version__,'python':sys.version.split()[0],'rows':{k:len(v) for k,v in rows.items()},'file_limit_reached':obs['file_limit_reached'],'directory_errors':obs['directory_errors'],'parquet_parity':'PASS','scope':'sanitized diagnostic projection only; not account history'}
     (out/'manifest.json').write_bytes(canonical(manifest))
     return manifest
