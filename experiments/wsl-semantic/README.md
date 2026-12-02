@@ -73,3 +73,19 @@ surface without inspecting private user data.
 
 Generated databases and Parquet snapshots stay local and are intentionally not
 committed.
+
+## Package identity follow-up
+
+Issue #7 follow-up hardens long-run provenance with a package identity gate.
+The candidate extractor SHA256 is
+e74221db41b02ccdeffb0fae2ade66797079eff38be55a00f3509c2aa7f5a4f7.
+
+It reads the installed version, hashes the dpkg declared md5sums control file
+and builds a deterministic metadata fingerprint over the package path set
+before and after collection. A mismatch rejects the snapshot before manifest.
+Two WSL replays produced byte-identical manifests, preserved every prior nine
+table hash, and recorded declared-md5sums SHA256
+63b08e1b71d45bd0bac660ac1d94cd9e3dee118a1b2b62deb733711356bbae82.
+
+The final accepted follow-up manifest also records package path metadata SHA256
+bc9346daf84d98083ec3e02270f3821d06dfb0110d9714d35edfcf7a8bdb7358.

@@ -92,7 +92,7 @@ class SemanticTests(unittest.TestCase):
             out=Path(d)/"out"
             with patch.object(semantic,"collect_asar",return_value=([],[],[],[])),                  patch.object(semantic,"collect_elf",return_value=([],[])),                  patch.object(semantic,"collect_static_js",return_value=([],[],[])),                  patch.object(semantic,"source_sha256",side_effect=["before","after"]):
                 with self.assertRaises(RuntimeError):
-                    semantic.publish(out)
+                    semantic.publish(out, package_version="fixture")
             self.assertFalse((out/"manifest.json").exists())
 
     def test_publish_rejects_extractor_source_change(self):
@@ -110,6 +110,50 @@ class SemanticTests(unittest.TestCase):
                 with self.assertRaises(RuntimeError):
                     semantic.publish(out, source_path=source, package_version="fixture")
             self.assertFalse((out/"manifest.json").exists())
+
+    def test_publish_rejects_package_change(self):
+        import semantic
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as d:
+            out=Path(d)/"out"
+            with patch.object(semantic,"collect_asar",return_value=([],[],[],[])),                  patch.object(semantic,"collect_elf",return_value=([],[])),                  patch.object(semantic,"collect_static_js",return_value=([],[],[])),                  patch.object(semantic,"source_sha256",return_value="stable"),                  patch.object(semantic,"package_identity",side_effect=[("1","before"),("2","after")]):
+                with self.assertRaisesRegex(RuntimeError,"package changed"):
+                    semantic.publish(out)
+            self.assertFalse((out/"manifest.json").exists())
+
+    def test_source_check_runs_after_final_package_identity_read(self):
+        import semantic
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            source=root/"extractor.py"
+            source.write_text("before")
+            out=root/"out"
+            calls=[0]
+            def identity():
+                calls[0]+=1
+                if calls[0]==2:
+                    source.write_text("after")
+                return ("1","stable")
+            with patch.object(semantic,"collect_asar",return_value=([],[],[],[])),                  patch.object(semantic,"collect_elf",return_value=([],[])),                  patch.object(semantic,"collect_static_js",return_value=([],[],[])),                  patch.object(semantic,"package_identity",side_effect=identity):
+                with self.assertRaisesRegex(RuntimeError,"extractor changed"):
+                    semantic.publish(out,source_path=source)
+            self.assertEqual(calls[0],2)
+            self.assertFalse((out/"manifest.json").exists())
+
+    def test_manifest_records_package_identity_metadata_fingerprint(self):
+        import semantic
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as d:
+            out=Path(d)/"out"
+            with patch.object(semantic,"collect_asar",return_value=([],[],[],[])), \
+                 patch.object(semantic,"collect_elf",return_value=([],[])), \
+                 patch.object(semantic,"collect_static_js",return_value=([],[],[])), \
+                 patch.object(semantic,"source_sha256",return_value="stable"), \
+                 patch.object(semantic,"package_identity",return_value=("1","declared","metadata")):
+                manifest=semantic.publish(out)
+            self.assertEqual(manifest["package_declared_md5sums_sha256"],"declared")
+            self.assertEqual(manifest["package_path_metadata_sha256"],"metadata")
 
     def test_dependency_rows_are_sorted_and_typed(self):
         obj={"name":"demo","dependencies":{"z":"1","a":"2"},"optionalDependencies":{"b":"3"},"devDependencies":{"x":"4"}}
