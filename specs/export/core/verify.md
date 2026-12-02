@@ -1,4 +1,4 @@
-# Verification: Chat history exporter core contract
+# Verification: Official ChatGPT client research core contract
 
 ## Requirements
 
@@ -31,3 +31,18 @@
 - **GIVEN** a configured but unexecuted QA tool
 - **WHEN** a receipt is produced
 - **THEN** the result is not described as passing
+
+### Requirement: Research evidence and upstream defects
+
+#### Scenario: Inconclusive local observation
+
+- **GIVEN** a version-pinned structural observation or diagnostic symptom
+- **WHEN** runtime behavior or history completeness cannot be independently established
+- **THEN** the report records the limitation and an UNKNOWN or negative finding without requiring exporter implementation
+
+#### Scenario: Candidate upstream defect
+
+- **GIVEN** a repeatable defect observed in the official client
+- **WHEN** a report is prepared for upstream
+- **THEN** it includes version, minimal reproduction, expected and actual results, and sanitized evidence
+- **AND** unverified causes remain hypotheses and publication is a separate authorized action
