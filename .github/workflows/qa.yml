@@ -35,6 +35,11 @@ jobs:
           python3 -m venv .venv-wsl-semantic
           .venv-wsl-semantic/bin/python -m pip install --only-binary=:all: --require-hashes -r experiments/wsl-inventory/requirements.lock
           (cd experiments/wsl-semantic && ../../.venv-wsl-semantic/bin/python -m unittest -v test_semantic)
+      - name: Desktop cache forensic fixture QA
+        run: |
+          python3 -m venv .venv-desktop-cache
+          .venv-desktop-cache/bin/python -m pip install --only-binary=:all: --require-hashes -r experiments/desktop-cache-forensics/requirements.lock
+          (cd experiments/desktop-cache-forensics && ../../.venv-desktop-cache/bin/python -m unittest -v test_indexeddb_metadata test_simple_cache test_cache_artifact)
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: go-qa-${{ github.event.pull_request.head.sha || github.sha }}

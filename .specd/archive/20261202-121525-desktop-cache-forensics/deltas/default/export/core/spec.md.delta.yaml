@@ -1,0 +1,2 @@
+- op: no-op
+  description: Existing offline source, evidence identity and reproducibility semantics are preserved; saved desktop cache artifacts remain partial evidence.
