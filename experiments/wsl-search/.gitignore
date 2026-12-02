@@ -1,0 +1,5 @@
+__pycache__/
+search-*/
+*.duckdb
+*.duckdb.wal
+*.parquet
