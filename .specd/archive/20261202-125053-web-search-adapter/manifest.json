@@ -1,0 +1,224 @@
+{
+  "name": "web-search-adapter",
+  "createdAt": "2026-12-02T12:50:53.894Z",
+  "description": "Deterministic static projection of the conversations search response adapter and mapped fields",
+  "schema": {
+    "name": "schema-std",
+    "version": 1
+  },
+  "specIds": [
+    "default:export/core"
+  ],
+  "artifacts": [
+    {
+      "type": "proposal",
+      "optional": false,
+      "requires": [],
+      "state": "complete",
+      "files": [
+        {
+          "key": "proposal",
+          "filename": "proposal.md",
+          "state": "complete",
+          "validatedHash": "sha256:009317156c624b11de78cd4d46e26c6459d9d13e716b11060cb47ea47550a2b0"
+        }
+      ]
+    },
+    {
+      "type": "specs",
+      "optional": false,
+      "requires": [
+        "proposal"
+      ],
+      "state": "complete",
+      "files": [
+        {
+          "key": "default:export/core",
+          "filename": "deltas/default/export/core/spec.md.delta.yaml",
+          "state": "complete",
+          "validatedHash": "sha256:9ee33183bcf7814085d5df1798d7946dee5900e324644812267bfe3cbf8d70db"
+        }
+      ]
+    },
+    {
+      "type": "verify",
+      "optional": false,
+      "requires": [
+        "specs"
+      ],
+      "state": "complete",
+      "files": [
+        {
+          "key": "default:export/core",
+          "filename": "deltas/default/export/core/verify.md.delta.yaml",
+          "state": "complete",
+          "validatedHash": "sha256:9ee33183bcf7814085d5df1798d7946dee5900e324644812267bfe3cbf8d70db"
+        }
+      ]
+    },
+    {
+      "type": "design",
+      "optional": false,
+      "requires": [
+        "proposal",
+        "specs",
+        "verify"
+      ],
+      "state": "complete",
+      "files": [
+        {
+          "key": "design",
+          "filename": "design.md",
+          "state": "complete",
+          "validatedHash": "sha256:7f16c886155878e131a135d2469428e4d3a8d3f60c7eb9b92836c3e949d0f483"
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "optional": false,
+      "requires": [
+        "specs",
+        "design"
+      ],
+      "state": "complete",
+      "files": [
+        {
+          "key": "tasks",
+          "filename": "tasks.md",
+          "state": "complete",
+          "validatedHash": "sha256:5168459fbf24f409e872b74aae4a808c218d7db377e42d07312714928e705009"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "type": "created",
+      "at": "2026-12-02T12:50:53.894Z",
+      "by": {
+        "name": "Theseus research agent",
+        "email": "theseus-research-agent@users.noreply.github.com"
+      },
+      "specIds": [
+        "default:export/core"
+      ],
+      "schemaName": "schema-std",
+      "schemaVersion": 1
+    },
+    {
+      "type": "artifacts-synced",
+      "at": "2026-12-02T12:50:53.948Z",
+      "by": {
+        "name": "specd",
+        "email": "system@getspecd.dev"
+      },
+      "typesAdded": [
+        "proposal",
+        "specs",
+        "verify",
+        "design",
+        "tasks"
+      ],
+      "typesRemoved": [],
+      "filesAdded": [
+        {
+          "type": "proposal",
+          "key": "proposal"
+        },
+        {
+          "type": "specs",
+          "key": "default:export/core"
+        },
+        {
+          "type": "verify",
+          "key": "default:export/core"
+        },
+        {
+          "type": "design",
+          "key": "design"
+        },
+        {
+          "type": "tasks",
+          "key": "tasks"
+        }
+      ],
+      "filesRemoved": []
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-12-02T12:51:29.754Z",
+      "by": {
+        "name": "Theseus research agent",
+        "email": "theseus-research-agent@users.noreply.github.com"
+      },
+      "from": "drafting",
+      "to": "designing"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-12-02T12:51:30.555Z",
+      "by": {
+        "name": "Theseus research agent",
+        "email": "theseus-research-agent@users.noreply.github.com"
+      },
+      "from": "designing",
+      "to": "ready"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-12-02T12:51:31.257Z",
+      "by": {
+        "name": "Theseus research agent",
+        "email": "theseus-research-agent@users.noreply.github.com"
+      },
+      "from": "ready",
+      "to": "implementing"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-12-02T12:53:06.464Z",
+      "by": {
+        "name": "Theseus research agent",
+        "email": "theseus-research-agent@users.noreply.github.com"
+      },
+      "from": "implementing",
+      "to": "verifying"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-12-02T12:53:07.285Z",
+      "by": {
+        "name": "Theseus research agent",
+        "email": "theseus-research-agent@users.noreply.github.com"
+      },
+      "from": "verifying",
+      "to": "done"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-12-02T12:53:07.970Z",
+      "by": {
+        "name": "Theseus research agent",
+        "email": "theseus-research-agent@users.noreply.github.com"
+      },
+      "from": "done",
+      "to": "archivable"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-12-02T12:53:08.755Z",
+      "by": {
+        "name": "Theseus research agent",
+        "email": "theseus-research-agent@users.noreply.github.com"
+      },
+      "from": "archivable",
+      "to": "archiving"
+    }
+  ],
+  "archivedAt": "2026-12-02T12:53:08.809Z",
+  "archivedBy": {
+    "name": "Theseus research agent",
+    "email": "theseus-research-agent@users.noreply.github.com"
+  }
+}
