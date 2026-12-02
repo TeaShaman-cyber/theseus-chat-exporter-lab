@@ -30,11 +30,12 @@ jobs:
       - run: go test ./internal/evidence -run '^$' -fuzz FuzzReconcileIdempotent -fuzztime 5s
       - run: python3 qa/crap.py coverage.out crap.csv
       - run: python3 qa/mutate.py
-      - name: WSL semantic fixture QA
+      - name: WSL package projection fixture QA
         run: |
           python3 -m venv .venv-wsl-semantic
           .venv-wsl-semantic/bin/python -m pip install --only-binary=:all: --require-hashes -r experiments/wsl-inventory/requirements.lock
           (cd experiments/wsl-semantic && ../../.venv-wsl-semantic/bin/python -m unittest -v test_semantic)
+          (cd experiments/wsl-schema && PYTHONPATH=../wsl-semantic ../../.venv-wsl-semantic/bin/python -m unittest -v test_schema_static)
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: go-qa-${{ github.event.pull_request.head.sha || github.sha }}

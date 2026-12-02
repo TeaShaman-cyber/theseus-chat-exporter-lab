@@ -255,6 +255,42 @@ def source_sha256(path=None):
     source=Path(__file__) if path is None else Path(path)
     return hashlib.sha256(source.read_bytes()).hexdigest()
 
+def package_identity():
+    version_format="-f="+"$"+"{Version}"
+    version_before=subprocess.check_output(
+        ["dpkg-query","-W",version_format,"chatgpt"],text=True
+    ).strip()
+    control_path=Path(subprocess.check_output(
+        ["dpkg-query","--control-path","chatgpt","md5sums"],text=True
+    ).strip())
+    declared_before=hashlib.sha256(control_path.read_bytes()).hexdigest()
+    paths=subprocess.check_output(["dpkg-query","-L","chatgpt"],text=True).splitlines()
+    h=hashlib.sha256()
+    for name in sorted(set(paths)):
+        p=Path(name)
+        try:
+            s=p.lstat()
+        except FileNotFoundError:
+            record=(name,"missing")
+        else:
+            mode=stat.S_IMODE(s.st_mode)
+            if stat.S_ISREG(s.st_mode):
+                record=(name,"file",mode,s.st_size,s.st_mtime_ns,s.st_ctime_ns)
+            elif stat.S_ISLNK(s.st_mode):
+                record=(name,"symlink",mode,os.readlink(p),s.st_mtime_ns,s.st_ctime_ns)
+            elif stat.S_ISDIR(s.st_mode):
+                record=(name,"directory")
+            else:
+                record=(name,"other",mode,s.st_size,s.st_mtime_ns,s.st_ctime_ns)
+        h.update(json.dumps(record,ensure_ascii=True,separators=(",",":")).encode()+b"\n")
+    version_after=subprocess.check_output(
+        ["dpkg-query","-W",version_format,"chatgpt"],text=True
+    ).strip()
+    declared_after=hashlib.sha256(control_path.read_bytes()).hexdigest()
+    if version_after!=version_before or declared_after!=declared_before:
+        raise RuntimeError("package changed while reading identity")
+    return (version_before,declared_before,h.hexdigest())
+
 def create_table(db,name,ddl,rows):
     db.execute(f"CREATE TABLE {name}({ddl})")
     if rows:
@@ -264,6 +300,8 @@ def create_table(db,name,ddl,rows):
 def publish(out,source_path=None,package_version=None):
     source=Path(__file__) if source_path is None else Path(source_path)
     extractor_sha=source_sha256(source)
+    package_start=None if package_version is not None else package_identity()
+    version=package_version if package_version is not None else package_start[0]
     out=Path(out)
     out.mkdir(mode=0o700,parents=False,exist_ok=False)
     archives,entries,manifests,deps=collect_asar()
@@ -299,10 +337,13 @@ def publish(out,source_path=None,package_version=None):
     finally:
         db.close()
     digests={name:logical_digest([list(x) for x in rows]) for name,(rows,ddl) in tables.items()}
+    if package_start is not None:
+        package_end=package_identity()
+        if package_end!=package_start:
+            raise RuntimeError("package changed during projection")
     if source_sha256(source)!=extractor_sha:
         raise RuntimeError("extractor changed during projection")
-    version=package_version if package_version is not None else subprocess.check_output(["dpkg-query","-W","-f=$""{Version}","chatgpt"],text=True).strip()
-    manifest={"schema_version":1,"package":"chatgpt","version":version,"scope":"installed package static structure only; ASAR headers/manifests, ELF dynamic metadata, and bounded static JS literal routes/markers; no user profile or network","python":sys.version.split()[0],"duckdb":duckdb.__version__,"extractor_sha256":extractor_sha,"table_rows":{name:len(rows) for name,(rows,ddl) in tables.items()},"table_sha256":digests,"parquet_parity":"PASS"}
+    manifest={"schema_version":1,"package":"chatgpt","version":version,"package_declared_md5sums_sha256":None if package_start is None else package_start[1],"package_path_metadata_sha256":None if package_start is None else package_start[2],"scope":"installed package static structure only; ASAR headers/manifests, ELF dynamic metadata, and bounded static JS literal routes/markers; no user profile or network","python":sys.version.split()[0],"duckdb":duckdb.__version__,"extractor_sha256":extractor_sha,"table_rows":{name:len(rows) for name,(rows,ddl) in tables.items()},"table_sha256":digests,"parquet_parity":"PASS"}
     with (out/"manifest.json").open("x") as f:
         json.dump(manifest,f,sort_keys=True,indent=2)
     return manifest
