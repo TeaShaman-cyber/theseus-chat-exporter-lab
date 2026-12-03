@@ -12,6 +12,7 @@ MAX_FILE=8*1024*1024
 MAX_TOTAL=64*1024*1024
 MAX_LINE=65536
 MAX_FILES=128
+INSERT_BATCH_ROWS=512
 HEADER=re.compile(rb'^\[?(\d{4}-\d\d-\d\d[T ]\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d))\]?\s*+[-: ]*+\[?(TRACE|DEBUG|INFO|WARN(?:ING)?|ERROR|FATAL)\]?(?=\s|:|$)',re.I)
 TAGS={k:re.compile(v,re.I) for k,v in {
     'conversation':rb'conversation',
@@ -129,17 +130,22 @@ def publish(obs,out):
     with duckdb.connect(str(out/'diagnostics.duckdb')) as db:
         db.execute('SET threads=1')
         db.execute("SET memory_limit='256MB'")
+        db.execute('BEGIN TRANSACTION')
         for table,schema in SCHEMAS.items():
             db.execute('CREATE TABLE '+table+'('+schema+')')
             values=rows[table]
-            if values:
-                db.executemany('INSERT INTO '+table+' VALUES ('+','.join('?' for _ in values[0])+')',values)
+            for offset in range(0,len(values),INSERT_BATCH_ROWS):
+                batch=values[offset:offset+INSERT_BATCH_ROWS]
+                placeholders='('+','.join('?' for _ in batch[0])+')'
+                db.execute('INSERT INTO '+table+' VALUES '+','.join([placeholders]*len(batch)),
+                           [value for row in batch for value in row])
             parquet=str(out/(table+'.parquet'))
             db.execute('COPY (SELECT * FROM '+table+' ORDER BY ALL) TO ? (FORMAT PARQUET, COMPRESSION ZSTD)',[parquet])
             for left,right in ((table,'read_parquet(?)'),('read_parquet(?)',table)):
                 if db.execute('SELECT count(*) FROM (SELECT * FROM '+left+' EXCEPT ALL SELECT * FROM '+right+')',[parquet]).fetchone()[0]!=0:
                     raise RuntimeError('parquet parity mismatch')
         db.execute("CREATE VIEW errors AS SELECT * FROM events WHERE severity IN ('ERROR','FATAL')")
+        db.execute('COMMIT')
         db.execute('CHECKPOINT')
     with duckdb.connect(str(out/'diagnostics.duckdb'),read_only=True) as db:
         for table,values in rows.items():

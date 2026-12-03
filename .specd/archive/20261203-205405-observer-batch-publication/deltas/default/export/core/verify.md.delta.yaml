@@ -1,0 +1,2 @@
+- op: no-op
+  description: Existing bounded projection, output custody and passive observation contracts preserved.
