@@ -21,3 +21,11 @@ Changes MUST have requirement-linked verification. Go tests, race detector, vet,
 ### Requirement: Research evidence and upstream defects
 
 Every research conclusion MUST identify the exact client/source version, observation method, reproducibility conditions, evidence limits and unresolved questions. Prefer available public source; use read-only static analysis, including disassembly where appropriate, and deterministic local projections when justified by the research question. Static structure MUST NOT be treated as proof of runtime behavior or completeness. Negative and UNKNOWN findings are valid research outcomes. Defect reports MUST distinguish observed behavior from hypothesized cause, include expected and actual behavior and reproducible steps, and exclude private data and secrets. External submission requires separate authorization. Raw proprietary packages and private conversation data MUST remain outside Git and CI.
+
+### Requirement: Durable research journal
+
+Before claiming a research iteration complete, the agent MUST record its question, method, exact relevant versions, observed results including failures, epistemic status, limitations, verification evidence and next question or disposition in the covering GitHub Issue. The write MUST be independently read back. If unavailable, completion MUST remain blocked. Private data MUST NOT be included.
+
+### Requirement: Passive observability research
+
+Research MUST distinguish supported local diagnostics and ordinary user-visible observations from server-side inference and hypothesized causes. It MUST NOT generate additional LLM inference calls for passive measurements. A candidate local projection MUST use allowlisted metadata, explicit source/version and coverage, deterministic replay and explicit schema drift. Missing observations MUST remain unknown, not zero. Raw conversations, credentials, private URLs and tool payloads MUST NOT enter telemetry. External delivery, persistent deployment or client modification are not part of this research change.

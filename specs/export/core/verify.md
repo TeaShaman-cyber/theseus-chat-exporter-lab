@@ -10,6 +10,12 @@
 - **WHEN** offline processing runs
 - **THEN** no provider access or production corpus write occurs
 
+#### Scenario: Ordinary diagnostic observation
+
+- **GIVEN** a public source, non-sensitive installed component or ordinary diagnostic observation
+- **WHEN** research evaluates it
+- **THEN** the method remains read-only and excludes private protocols, protection bypass, credentials, automated history extraction and production ingestion
+
 ### Requirement: Evidence identity and incompleteness
 
 #### Scenario: Repeated observation
@@ -44,5 +50,35 @@
 
 - **GIVEN** a repeatable defect observed in the official client
 - **WHEN** a report is prepared for upstream
-- **THEN** it includes version, minimal reproduction, expected and actual results, and sanitized evidence
+- **THEN** it includes version, environment, minimal reproduction, expected and actual results, and sanitized evidence
 - **AND** unverified causes remain hypotheses and publication is a separate authorized action
+
+#### Scenario: Conclusive research observation
+
+- **GIVEN** a reproducible architecture or evidence finding
+- **WHEN** a conclusion is reported
+- **THEN** the exact source/client version, method, reproducibility conditions, evidence limits and unresolved questions are recorded
+
+### Requirement: Durable research journal
+
+#### Scenario: Research iteration completion
+
+- **GIVEN** a completed or inconclusive research experiment
+- **WHEN** its receipt is recorded
+- **THEN** the covering Issue contains the question, versions, method, observations, epistemic status, limitations, verification and disposition, and a readback confirms persistence
+- **AND** failed readback prevents a completion claim
+
+### Requirement: Passive observability research
+
+#### Scenario: Synthetic passive measurement
+
+- **GIVEN** synthetic diagnostic observations including missing events, duplicates and schema drift
+- **WHEN** a candidate projection is evaluated
+- **THEN** replay is deterministic, coverage and drift are explicit, missing observations are unknown, and client duration is not called server inference latency
+- **AND** disallowed fields are excluded and no LLM inference calls are added
+
+#### Scenario: Unsupported signal
+
+- **GIVEN** a signal not exposed through supported observations
+- **WHEN** its availability is evaluated
+- **THEN** the result remains unknown without extending collection authority

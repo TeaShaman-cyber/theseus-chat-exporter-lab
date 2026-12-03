@@ -28,6 +28,18 @@
       "rules": [
         "Every research conclusion MUST identify the exact client/source version, observation method, reproducibility conditions, evidence limits and unresolved questions. Prefer available public source; use read-only static analysis, including disassembly where appropriate, and deterministic local projections when justified by the research question. Static structure MUST NOT be treated as proof of runtime behavior or completeness. Negative and UNKNOWN findings are valid research outcomes. Defect reports MUST distinguish observed behavior from hypothesized cause, include expected and actual behavior and reproducible steps, and exclude private data and secrets. External submission requires separate authorization. Raw proprietary packages and private conversation data MUST remain outside Git and CI."
       ]
+    },
+    {
+      "requirement": "Durable research journal",
+      "rules": [
+        "Before claiming a research iteration complete, the agent MUST record its question, method, exact relevant versions, observed results including failures, epistemic status, limitations, verification evidence and next question or disposition in the covering GitHub Issue. The write MUST be independently read back. If unavailable, completion MUST remain blocked. Private data MUST NOT be included."
+      ]
+    },
+    {
+      "requirement": "Passive observability research",
+      "rules": [
+        "Research MUST distinguish supported local diagnostics and ordinary user-visible observations from server-side inference and hypothesized causes. It MUST NOT generate additional LLM inference calls for passive measurements. A candidate local projection MUST use allowlisted metadata, explicit source/version and coverage, deterministic replay and explicit schema drift. Missing observations MUST remain unknown, not zero. Raw conversations, credentials, private URLs and tool payloads MUST NOT enter telemetry. External delivery, persistent deployment or client modification are not part of this research change."
+      ]
     }
   ],
   "scenarios": [
@@ -42,6 +54,19 @@
       ],
       "then": [
         "no provider access or production corpus write occurs"
+      ]
+    },
+    {
+      "requirement": "Offline source boundary",
+      "name": "Ordinary diagnostic observation",
+      "given": [
+        "a public source, non-sensitive installed component or ordinary diagnostic observation"
+      ],
+      "when": [
+        "research evaluates it"
+      ],
+      "then": [
+        "the method remains read-only and excludes private protocols, protection bypass, credentials, automated history extraction and production ingestion"
       ]
     },
     {
@@ -106,14 +131,68 @@
         "a report is prepared for upstream"
       ],
       "then": [
-        "it includes version, minimal reproduction, expected and actual results, and sanitized evidence",
+        "it includes version, environment, minimal reproduction, expected and actual results, and sanitized evidence",
         "AND unverified causes remain hypotheses and publication is a separate authorized action"
+      ]
+    },
+    {
+      "requirement": "Research evidence and upstream defects",
+      "name": "Conclusive research observation",
+      "given": [
+        "a reproducible architecture or evidence finding"
+      ],
+      "when": [
+        "a conclusion is reported"
+      ],
+      "then": [
+        "the exact source/client version, method, reproducibility conditions, evidence limits and unresolved questions are recorded"
+      ]
+    },
+    {
+      "requirement": "Durable research journal",
+      "name": "Research iteration completion",
+      "given": [
+        "a completed or inconclusive research experiment"
+      ],
+      "when": [
+        "its receipt is recorded"
+      ],
+      "then": [
+        "the covering Issue contains the question, versions, method, observations, epistemic status, limitations, verification and disposition, and a readback confirms persistence",
+        "AND failed readback prevents a completion claim"
+      ]
+    },
+    {
+      "requirement": "Passive observability research",
+      "name": "Synthetic passive measurement",
+      "given": [
+        "synthetic diagnostic observations including missing events, duplicates and schema drift"
+      ],
+      "when": [
+        "a candidate projection is evaluated"
+      ],
+      "then": [
+        "replay is deterministic, coverage and drift are explicit, missing observations are unknown, and client duration is not called server inference latency",
+        "AND disallowed fields are excluded and no LLM inference calls are added"
+      ]
+    },
+    {
+      "requirement": "Passive observability research",
+      "name": "Unsupported signal",
+      "given": [
+        "a signal not exposed through supported observations"
+      ],
+      "when": [
+        "its availability is evaluated"
+      ],
+      "then": [
+        "the result remains unknown without extending collection authority"
       ]
     }
   ],
   "contentHashes": {
-    "spec.md": "sha256:07525e68199276097acbdc0147feb3edb6b5a07cf85cd1c3eba9ef9c003e2c7f",
-    "verify.md": "sha256:8ed55e4c4b15f8d51ac9070185358604ccd3fbe5dabe50a453883542c0e4f581"
+    "spec.md": "sha256:27db3456cba9d4ce0319357573bb403f5ca40eb3de0dced0d17549671939142e",
+    "verify.md": "sha256:1f2f0337d87b2865ae195e1af8f1bcd6900b5370fb72dbef2aece576cde6c373"
   },
   "generatedBy": "core"
 }
