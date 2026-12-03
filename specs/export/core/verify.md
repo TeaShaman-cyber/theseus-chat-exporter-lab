@@ -90,3 +90,36 @@
 - **GIVEN** a signal not exposed through supported observations
 - **WHEN** its availability is evaluated
 - **THEN** the result remains unknown without extending collection authority
+
+### Requirement: Go-first language architecture
+
+#### Scenario: Incremental migration
+
+- **GIVEN** a recurring Python research instrument and a proposed Go replacement
+- **WHEN** replacement is evaluated
+- **THEN** Python remains available as reference until synthetic differential tests demonstrate equivalent accepted behavior and failure semantics
+- **AND** a primary-language change or introduction of Rust requires an explicit owner-approved decision
+
+### Requirement: Explicit polyglot QA scope
+
+#### Scenario: Quality evidence census
+
+- **GIVEN** Go core, separate Go modules, Python research code and excluded QA or generated artifacts
+- **WHEN** QA reports are evaluated
+- **THEN** scope and exclusions, exact revision, per-language complexity and coverage basis, measured and unknown counts and hotspots are explicit
+- **AND** Sonar analyzed scope and actual quality gate are distinguished from local advisory CRAP and scan success
+
+#### Scenario: Missing measurement
+
+- **GIVEN** a function without matched coverage or an unavailable analysis
+- **WHEN** a quality receipt is produced
+- **THEN** it remains UNKNOWN rather than zero or passing
+
+### Requirement: QA toolchain continuity
+
+#### Scenario: Static correctness and reuse
+
+- **GIVEN** tracked Python and a known reusable static lint profile
+- **WHEN** fixture QA runs
+- **THEN** the pinned lint checks the tracked Python and a nonzero result prevents acceptance
+- **AND** the QA contour identifies adopted and pending tools, their scope, and generated artifact exclusions

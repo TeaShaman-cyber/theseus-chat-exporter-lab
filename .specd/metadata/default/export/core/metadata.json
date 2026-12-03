@@ -46,6 +46,24 @@
       "rules": [
         "Research MUST distinguish supported local diagnostics and ordinary user-visible observations from server-side inference and hypothesized causes. It MUST NOT generate additional LLM inference calls for passive measurements. A candidate local projection MUST use allowlisted metadata, explicit source/version and coverage, deterministic replay and explicit schema drift. Missing observations MUST remain unknown, not zero. Raw conversations, credentials, private URLs and tool payloads MUST NOT enter telemetry. External delivery, persistent deployment or client modification are not part of this research change."
       ]
+    },
+    {
+      "requirement": "Go-first language architecture",
+      "rules": [
+        "Go MUST be the primary implementation language for maintained recurring research instruments. Existing Python implementations MUST be preserved as research prototypes or differential references; Python and SQL remain suitable for statistical and exploratory research. Porting recurring components MUST proceed incrementally with synthetic differential evidence, including error, coverage, provenance and rollback semantics, before replacement. A primary-language change or introduction of Rust as a maintained implementation language MUST have an explicit owner-approved architectural decision based on measured needs. No bulk rewrite or new collection authority follows from this requirement."
+      ]
+    },
+    {
+      "requirement": "Explicit polyglot QA scope",
+      "rules": [
+        "QA MUST enumerate project-owned implementation and research modules by language and role, including retained Python and separate Go modules, with explicit exclusions. CRAP MUST be reported per function with identified language, complexity and coverage basis, exact source revision and explicit UNKNOWN for unmatched coverage. CRAP remains advisory and MUST NOT combine incompatible coverage measures without labels. Sonar analysis MUST use project-specific source/test scope and available coverage imports, distinguish measured and excluded code, and report actual quality gate evidence separately from scan success. Existing Go graph risk overlays MUST remain intact; no Python graph coverage may be inferred from Go results."
+      ]
+    },
+    {
+      "requirement": "QA toolchain continuity",
+      "rules": [
+        "The QA contour MUST record the applicable existing project-family tools, pinned versions, invocation scope, acceptance status and explicit exclusions or adoption debt. Tracked Python MUST pass a pinned static correctness lint before fixture acceptance. Prefer reusable static checks over bespoke tests for the same static property; preserve behavioral and mutation tests for runtime contracts. Generated or hash-bound artifacts MUST NOT be reformatted indiscriminately. New language or scope additions MUST update the QA census rather than silently bypassing the established contour."
+      ]
     }
   ],
   "scenarios": [
@@ -207,11 +225,66 @@
       "then": [
         "the result remains unknown without extending collection authority"
       ]
+    },
+    {
+      "requirement": "Go-first language architecture",
+      "name": "Incremental migration",
+      "given": [
+        "a recurring Python research instrument and a proposed Go replacement"
+      ],
+      "when": [
+        "replacement is evaluated"
+      ],
+      "then": [
+        "Python remains available as reference until synthetic differential tests demonstrate equivalent accepted behavior and failure semantics",
+        "AND a primary-language change or introduction of Rust requires an explicit owner-approved decision"
+      ]
+    },
+    {
+      "requirement": "Explicit polyglot QA scope",
+      "name": "Quality evidence census",
+      "given": [
+        "Go core, separate Go modules, Python research code and excluded QA or generated artifacts"
+      ],
+      "when": [
+        "QA reports are evaluated"
+      ],
+      "then": [
+        "scope and exclusions, exact revision, per-language complexity and coverage basis, measured and unknown counts and hotspots are explicit",
+        "AND Sonar analyzed scope and actual quality gate are distinguished from local advisory CRAP and scan success"
+      ]
+    },
+    {
+      "requirement": "Explicit polyglot QA scope",
+      "name": "Missing measurement",
+      "given": [
+        "a function without matched coverage or an unavailable analysis"
+      ],
+      "when": [
+        "a quality receipt is produced"
+      ],
+      "then": [
+        "it remains UNKNOWN rather than zero or passing"
+      ]
+    },
+    {
+      "requirement": "QA toolchain continuity",
+      "name": "Static correctness and reuse",
+      "given": [
+        "tracked Python and a known reusable static lint profile"
+      ],
+      "when": [
+        "fixture QA runs"
+      ],
+      "then": [
+        "the pinned lint checks the tracked Python and a nonzero result prevents acceptance",
+        "AND the QA contour identifies adopted and pending tools, their scope, and generated artifact exclusions"
+      ]
     }
   ],
   "contentHashes": {
-    "spec.md": "sha256:3c3418daa864d229d919e346c577186ec8e4050a0a8ae74df26da8355e1f43d1",
-    "verify.md": "sha256:4d74d3cc25ba510058065d82328409362eb9c388bc83a2444a783f68dd1b1484"
+    "spec.md": "sha256:2fe3d1b71cd8d40d0f70b6d4a5099fb2b3870538054c1a0daf847c6bde131b7c",
+    "verify.md": "sha256:355f7c99d63aa8e1ab756450ce3bbb98825466646cba1195c6ebd9f33550efe8"
   },
   "generatedBy": "core"
 }

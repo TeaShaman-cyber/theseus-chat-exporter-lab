@@ -33,3 +33,15 @@ Before claiming a research iteration complete, the agent MUST record its questio
 ### Requirement: Passive observability research
 
 Research MUST distinguish supported local diagnostics and ordinary user-visible observations from server-side inference and hypothesized causes. It MUST NOT generate additional LLM inference calls for passive measurements. A candidate local projection MUST use allowlisted metadata, explicit source/version and coverage, deterministic replay and explicit schema drift. Missing observations MUST remain unknown, not zero. Raw conversations, credentials, private URLs and tool payloads MUST NOT enter telemetry. External delivery, persistent deployment or client modification are not part of this research change.
+
+### Requirement: Go-first language architecture
+
+Go MUST be the primary implementation language for maintained recurring research instruments. Existing Python implementations MUST be preserved as research prototypes or differential references; Python and SQL remain suitable for statistical and exploratory research. Porting recurring components MUST proceed incrementally with synthetic differential evidence, including error, coverage, provenance and rollback semantics, before replacement. A primary-language change or introduction of Rust as a maintained implementation language MUST have an explicit owner-approved architectural decision based on measured needs. No bulk rewrite or new collection authority follows from this requirement.
+
+### Requirement: Explicit polyglot QA scope
+
+QA MUST enumerate project-owned implementation and research modules by language and role, including retained Python and separate Go modules, with explicit exclusions. CRAP MUST be reported per function with identified language, complexity and coverage basis, exact source revision and explicit UNKNOWN for unmatched coverage. CRAP remains advisory and MUST NOT combine incompatible coverage measures without labels. Sonar analysis MUST use project-specific source/test scope and available coverage imports, distinguish measured and excluded code, and report actual quality gate evidence separately from scan success. Existing Go graph risk overlays MUST remain intact; no Python graph coverage may be inferred from Go results.
+
+### Requirement: QA toolchain continuity
+
+The QA contour MUST record the applicable existing project-family tools, pinned versions, invocation scope, acceptance status and explicit exclusions or adoption debt. Tracked Python MUST pass a pinned static correctness lint before fixture acceptance. Prefer reusable static checks over bespoke tests for the same static property; preserve behavioral and mutation tests for runtime contracts. Generated or hash-bound artifacts MUST NOT be reformatted indiscriminately. New language or scope additions MUST update the QA census rather than silently bypassing the established contour.
