@@ -39,6 +39,23 @@ jobs:
           ./run.sh
           python3 mutate.py
           go test -run '^$' -fuzz FuzzPack -fuzztime 5s -parallel 2
+          mkdir -p ../../reports/portable-go-quality
+          go test -race -coverpkg=./... -coverprofile=../../reports/portable-go-quality/coverage.out ./...
+          python3 ../../qa/crap.py ../../reports/portable-go-quality/coverage.out ../../reports/portable-go-quality/crap.csv .
+          git rev-parse HEAD > ../../reports/portable-go-quality/revision.txt
+          go list -m > ../../reports/portable-go-quality/module.txt
+          printf '%s\n' 'language=Go' 'coverage_basis=Go statement coverage' 'complexity=gocyclo v0.6.0' 'blank CRAP=UNKNOWN' > ../../reports/portable-go-quality/metric-basis.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: portable-go-quality-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            reports/portable-go-quality/coverage.out
+            reports/portable-go-quality/crap.csv
+            reports/portable-go-quality/revision.txt
+            reports/portable-go-quality/module.txt
+            reports/portable-go-quality/metric-basis.txt
+          if-no-files-found: error
+          retention-days: 14
       - name: Python research fixture coverage and advisory CRAP
         run: |
           python3.12 -m venv .venv-wsl-semantic

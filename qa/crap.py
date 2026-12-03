@@ -6,7 +6,8 @@ import sys
 def run(*args):
     return subprocess.check_output(args, text=True)
 
-def main(profile, output):
+def main(profile, output, *roots):
+    roots = roots or ("cmd", "internal")
     module = run("go", "list", "-m").strip() + "/"
     coverage = {}
     for line in run("go", "tool", "cover", "-func", profile).splitlines():
@@ -16,7 +17,7 @@ def main(profile, output):
         path, lineno, _ = location.rsplit(":", 2)
         coverage[path.removeprefix(module), int(lineno)] = float(percent.rstrip("%")) / 100
     rows = []
-    for line in run("go", "run", "github.com/fzipp/gocyclo/cmd/gocyclo@v0.6.0", "-ignore", r"_test\.go$", "cmd", "internal").splitlines():
+    for line in run("go", "run", "github.com/fzipp/gocyclo/cmd/gocyclo@v0.6.0", "-ignore", r"_test\.go$", *roots).splitlines():
         complexity, _, function, location = line.split()
         path, lineno, _ = location.rsplit(":", 2)
         key = (path, int(lineno))
