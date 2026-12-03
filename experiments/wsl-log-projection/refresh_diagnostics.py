@@ -3,17 +3,28 @@ import datetime
 import fcntl
 import json
 import os
+import stat
 from pathlib import Path
 import tempfile
 import sys
 import duckdb
-from log_projection import scan, publish, digest
+from log_projection import scan, publish, digest, private_output_path
 
 def refresh(root, dest):
-    root, dest = Path(root), Path(dest)
-    if dest.is_symlink() or not dest.parent.is_dir():
+    root, dest = Path(root).resolve(), private_output_path(dest)
+    if dest.is_symlink() or dest.parent.is_relative_to(root):
         raise ValueError('invalid destination')
-    with (dest.parent / '.refresh.lock').open('a') as lock:
+    if dest.exists():
+        info=dest.lstat()
+        if not stat.S_ISREG(info.st_mode) or info.st_uid!=os.geteuid() or info.st_nlink!=1:
+            raise ValueError('invalid existing destination')
+    if dest.name=='.refresh.lock':
+        raise ValueError('reserved destination')
+    lock_fd=os.open(dest.parent / '.refresh.lock', os.O_WRONLY | os.O_CREAT | os.O_NOFOLLOW | os.O_NONBLOCK, 0o600)
+    with os.fdopen(lock_fd, 'a') as lock:
+        info=os.fstat(lock.fileno())
+        if not stat.S_ISREG(info.st_mode) or info.st_uid!=os.geteuid() or info.st_nlink!=1 or info.st_mode & 0o077:
+            raise ValueError('invalid lock')
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         start = datetime.datetime.now(datetime.timezone.utc).isoformat()
         obs = scan(root)

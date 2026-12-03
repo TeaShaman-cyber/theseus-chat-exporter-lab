@@ -18,6 +18,10 @@ Every accepted observation MUST carry a source identifier, conversation identifi
 
 A local diagnostic scan MUST accept up to 100000 materialized event rows, including empty lines terminated by a newline but excluding the nonexistent row after a final newline. It MUST reject larger projections without publishing a partial replacement.
 
+### Requirement: Private diagnostic output custody
+
+Local diagnostic output MUST be confined to an explicitly selected existing private operator-owned parent directory, without symlinked parent components or nonregular existing database destinations. New snapshot directories MUST NOT overwrite existing paths; refresh MUST preserve the last good regular database until a verified replacement is ready. Source files MUST remain untouched. Header parsing MUST use bounded non-backtracking separators with unchanged accepted grammar. The private parent is a trusted same-user workspace, not a sandbox against malicious processes of that user.
+
 ### Requirement: Reproducible verification
 
 Changes MUST have requirement-linked verification. Go tests, race detector, vet, mutation witnesses and advisory CRAP reports MUST distinguish measured results from unknowns. Sonar analysis MUST NOT be claimed successful merely because configuration exists.

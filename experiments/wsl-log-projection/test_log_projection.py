@@ -39,6 +39,24 @@ class LogProjectionTests(unittest.TestCase):
             log.write_bytes(b'\n')
             self.assertEqual(len(scan(root)['events']),1)
 
+    def test_private_output_parent(self):
+        obs={'schema_version':1,'files':[],'events':[], 'file_limit_reached':False,'directory_errors':0}
+        with tempfile.TemporaryDirectory() as td:
+            base=Path(td)
+            shared=base/'shared'; shared.mkdir(mode=0o755)
+            alias=base/'alias'; alias.symlink_to(base, target_is_directory=True)
+            for parent in (shared,alias):
+                with self.subTest(parent=parent):
+                    with self.assertRaises(ValueError):
+                        publish(obs,parent/'new')
+                    self.assertFalse((parent/'new').exists())
+
+    def test_header_separator_grammar(self):
+        for sep in (b'',b' ',b'  : - ',b'\t: '):
+            with self.subTest(sep=sep):
+                self.assertEqual(classify(b'2026-12-02T15:00:04Z'+sep+b'[INFO] message\n')[1],'INFO')
+        self.assertEqual(classify(b'2026-12-02T15:00:04Z :\t[INFO] message\n')[1],'UNKNOWN')
+
     def test_replay_and_privacy(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d)/'logs'

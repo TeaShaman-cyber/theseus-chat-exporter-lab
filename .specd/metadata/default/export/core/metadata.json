@@ -24,6 +24,12 @@
       ]
     },
     {
+      "requirement": "Private diagnostic output custody",
+      "rules": [
+        "Local diagnostic output MUST be confined to an explicitly selected existing private operator-owned parent directory, without symlinked parent components or nonregular existing database destinations. New snapshot directories MUST NOT overwrite existing paths; refresh MUST preserve the last good regular database until a verified replacement is ready. Source files MUST remain untouched. Header parsing MUST use bounded non-backtracking separators with unchanged accepted grammar. The private parent is a trusted same-user workspace, not a sandbox against malicious processes of that user."
+      ]
+    },
+    {
       "requirement": "Reproducible verification",
       "rules": [
         "Changes MUST have requirement-linked verification. Go tests, race detector, vet, mutation witnesses and advisory CRAP reports MUST distinguish measured results from unknowns. Sonar analysis MUST NOT be claimed successful merely because configuration exists."
@@ -130,6 +136,33 @@
       ],
       "then": [
         "only materialized rows count, exact-cap inputs succeed and over-cap inputs fail before publication"
+      ]
+    },
+    {
+      "requirement": "Private diagnostic output custody",
+      "name": "Private output and rollback",
+      "given": [
+        "synthetic observations and private, shared, symlinked and invalid output destinations"
+      ],
+      "when": [
+        "a snapshot or refresh is attempted"
+      ],
+      "then": [
+        "only permitted private destinations receive output and rejected destinations are unchanged",
+        "AND verified refresh retains atomic replacement and the previous good database on failure"
+      ]
+    },
+    {
+      "requirement": "Private diagnostic output custody",
+      "name": "Header grammar",
+      "given": [
+        "synthetic valid and invalid diagnostic headers with varied separators"
+      ],
+      "when": [
+        "classified"
+      ],
+      "then": [
+        "grammar and allowlisted metadata are unchanged and separator processing does not require backtracking"
       ]
     },
     {
@@ -283,8 +316,8 @@
     }
   ],
   "contentHashes": {
-    "spec.md": "sha256:2fe3d1b71cd8d40d0f70b6d4a5099fb2b3870538054c1a0daf847c6bde131b7c",
-    "verify.md": "sha256:355f7c99d63aa8e1ab756450ce3bbb98825466646cba1195c6ebd9f33550efe8"
+    "spec.md": "sha256:a4199929c7a44920e47b94499bec60d7e2ae1b2bdd2be9b0c95b5d873898bbdf",
+    "verify.md": "sha256:ff5b43920eba621f65736e41a703b8973f1a7a5f236b6226217144609c8051a9"
   },
   "generatedBy": "core"
 }

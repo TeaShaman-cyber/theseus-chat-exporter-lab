@@ -12,7 +12,7 @@ MAX_FILE=8*1024*1024
 MAX_TOTAL=64*1024*1024
 MAX_LINE=65536
 MAX_FILES=128
-HEADER=re.compile(rb'^\[?(\d{4}-\d\d-\d\d[T ]\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d))\]?\s*[-: ]*\[?(TRACE|DEBUG|INFO|WARN(?:ING)?|ERROR|FATAL)\]?(?=\s|:|$)',re.I)
+HEADER=re.compile(rb'^\[?(\d{4}-\d\d-\d\d[T ]\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d))\]?\s*+[-: ]*+\[?(TRACE|DEBUG|INFO|WARN(?:ING)?|ERROR|FATAL)\]?(?=\s|:|$)',re.I)
 TAGS={k:re.compile(v,re.I) for k,v in {
     'conversation':rb'conversation',
     'type_error':rb'\bTypeError\b',
@@ -108,8 +108,20 @@ SCHEMAS={
     'events':'source_id VARCHAR,line_no BIGINT,event_time VARCHAR,severity VARCHAR,categories VARCHAR,parse_state VARCHAR,PRIMARY KEY(source_id,line_no)'
 }
 
+def private_output_path(path):
+    """Require a trusted, existing private directory for local output."""
+    path=pathlib.Path(path).absolute()
+    parent=path.parent
+    if '..' in path.parts or parent.resolve(strict=True)!=parent:
+        raise ValueError('invalid output parent')
+    info=parent.stat()
+    if not stat.S_ISDIR(info.st_mode) or info.st_uid!=os.geteuid() or info.st_mode & 0o077:
+        raise ValueError('output parent must be an operator-owned private directory')
+    return path
+
+
 def publish(obs,out):
-    out=pathlib.Path(out)
+    out=private_output_path(out)
     out.mkdir(mode=0o700,parents=False,exist_ok=False)
     frozen=canonical(obs)
     (out/'observation.json').write_bytes(frozen)

@@ -33,3 +33,5 @@ The codegraph output is derived, scoped to build-selected source functions and e
 | Shell static checks | Shellcheck/shfmt not verified as CI gates | Cookbook dev check; adopt with shell scope census |
 
 Evidence and donor revisions: #23 comment 7388655906. Do not equate absence of findings in one scope with whole-repository quality. Keep language-specific reports separate. Static checks do not replace behavioral tests. No raw client artifacts in QA.
+
+Security acceptance: inspect Codex findings, Sonar Quality Gate and GHAS code-scanning alerts independently, including the default branch and the exact PR head ref. A successful scanner job is not evidence that the alert list is empty. Record outstanding alerts and their scope; do not suppress or dismiss findings merely to make CI green. At the #20 reconciliation baseline, GHAS main had five open Sonar alerts (1–5); PR head had four (6–9). These are separate scopes, not nine independent demonstrated vulnerabilities.

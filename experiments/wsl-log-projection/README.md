@@ -56,3 +56,5 @@ The first installed timer execution completed successfully on 2026-12-02
 15:32:40 UTC. Independent read-only verification found 1415 rows, 11 stable
 source files, matching code hashes, and file mode 0600. Seven tests passed
 with Python -O, including rollback and a negative readback control.
+
+Output custody: select an existing operator-owned private parent (no group/other permissions and no symlinked parent components). Snapshot outputs must be new paths; the refresh destination must be a regular operator-owned single-link file when it already exists, outside the source directory. The private parent is a trusted same-user workspace, not isolation from hostile processes of that user. The existing timer is not updated by this repository change.
