@@ -1,14 +1,14 @@
 {
-  "title": "Chat history exporter core contract",
-  "description": "Provide a local, portable, provenance-bearing evidence boundary for later Session Search ingestion. The laboratory does not establish a new authoritative account acquisition route.",
+  "title": "Official ChatGPT client research core contract",
+  "description": "Study the official ChatGPT client to understand its architecture, local data storage, and potential availability of conversation history independently of presentation. Evaluate relevance to Session Search as a research question, not an exporter deliverable. A secondary objective is reproducible evidence of defects for upstream reporting.",
   "context": [
-    "Provide a local, portable, provenance-bearing evidence boundary for later Session Search ingestion. The laboratory does not establish a new authoritative account acquisition route."
+    "Study the official ChatGPT client to understand its architecture, local data storage, and potential availability of conversation history independently of presentation. Evaluate relevance to Session Search as a research question, not an exporter deliverable. A secondary objective is reproducible evidence of defects for upstream reporting."
   ],
   "rules": [
     {
       "requirement": "Offline source boundary",
       "rules": [
-        "The initial implementation MUST consume only explicitly supplied local artifacts or synthetic fixtures. It MUST NOT contact a provider, obtain credentials, automate a web UI, or write a production corpus."
+        "Offline evidence tools MUST consume only explicitly supplied local artifacts or synthetic fixtures. They MUST NOT contact a provider, obtain credentials, automate a web UI, or write a production corpus. Research MAY examine public source, non-sensitive installed package components and ordinary local diagnostic observations during normal client operation. It MUST NOT reconstruct private authorized protocols, bypass protections, collect credentials, or automatically extract account history. No exporter, replacement client or production synchronization is a deliverable."
       ]
     },
     {
@@ -28,6 +28,24 @@
       "rules": [
         "Changes MUST have requirement-linked verification. Go tests, race detector, vet, mutation witnesses and advisory CRAP reports MUST distinguish measured results from unknowns. Sonar analysis MUST NOT be claimed successful merely because configuration exists."
       ]
+    },
+    {
+      "requirement": "Research evidence and upstream defects",
+      "rules": [
+        "Every research conclusion MUST identify the exact client/source version, observation method, reproducibility conditions, evidence limits and unresolved questions. Prefer available public source; use read-only static analysis, including disassembly where appropriate, and deterministic local projections when justified by the research question. Static structure MUST NOT be treated as proof of runtime behavior or completeness. Negative and UNKNOWN findings are valid research outcomes. Defect reports MUST distinguish observed behavior from hypothesized cause, include expected and actual behavior and reproducible steps, and exclude private data and secrets. External submission requires separate authorization. Raw proprietary packages and private conversation data MUST remain outside Git and CI."
+      ]
+    },
+    {
+      "requirement": "Durable research journal",
+      "rules": [
+        "Before claiming a research iteration complete, the agent MUST record its question, method, exact relevant versions, observed results including failures, epistemic status, limitations, verification evidence and next question or disposition in the covering GitHub Issue. The write MUST be independently read back. If unavailable, completion MUST remain blocked. Private data MUST NOT be included."
+      ]
+    },
+    {
+      "requirement": "Passive observability research",
+      "rules": [
+        "Research MUST distinguish supported local diagnostics and ordinary user-visible observations from server-side inference and hypothesized causes. It MUST NOT generate additional LLM inference calls for passive measurements. A candidate local projection MUST use allowlisted metadata, explicit source/version and coverage, deterministic replay and explicit schema drift. Missing observations MUST remain unknown, not zero. Raw conversations, credentials, private URLs and tool payloads MUST NOT enter telemetry. External delivery, persistent deployment or client modification are not part of this research change."
+      ]
     }
   ],
   "scenarios": [
@@ -42,6 +60,19 @@
       ],
       "then": [
         "no provider access or production corpus write occurs"
+      ]
+    },
+    {
+      "requirement": "Offline source boundary",
+      "name": "Ordinary diagnostic observation",
+      "given": [
+        "a public source, non-sensitive installed component or ordinary diagnostic observation"
+      ],
+      "when": [
+        "research evaluates it"
+      ],
+      "then": [
+        "the method remains read-only and excludes private protocols, protection bypass, credentials, automated history extraction and production ingestion"
       ]
     },
     {
@@ -95,11 +126,92 @@
       "then": [
         "the result is not described as passing"
       ]
+    },
+    {
+      "requirement": "Research evidence and upstream defects",
+      "name": "Inconclusive local observation",
+      "given": [
+        "a version-pinned structural observation or diagnostic symptom"
+      ],
+      "when": [
+        "runtime behavior or history completeness cannot be independently established"
+      ],
+      "then": [
+        "the report records the limitation and an UNKNOWN or negative finding without requiring exporter implementation"
+      ]
+    },
+    {
+      "requirement": "Research evidence and upstream defects",
+      "name": "Candidate upstream defect",
+      "given": [
+        "a repeatable defect observed in the official client"
+      ],
+      "when": [
+        "a report is prepared for upstream"
+      ],
+      "then": [
+        "it includes version, environment, minimal reproduction, expected and actual results, and sanitized evidence",
+        "AND unverified causes remain hypotheses and publication is a separate authorized action"
+      ]
+    },
+    {
+      "requirement": "Research evidence and upstream defects",
+      "name": "Conclusive research observation",
+      "given": [
+        "a reproducible architecture or evidence finding"
+      ],
+      "when": [
+        "a conclusion is reported"
+      ],
+      "then": [
+        "the exact source/client version, method, reproducibility conditions, evidence limits and unresolved questions are recorded"
+      ]
+    },
+    {
+      "requirement": "Durable research journal",
+      "name": "Research iteration completion",
+      "given": [
+        "a completed or inconclusive research experiment"
+      ],
+      "when": [
+        "its receipt is recorded"
+      ],
+      "then": [
+        "the covering Issue contains the question, versions, method, observations, epistemic status, limitations, verification and disposition, and a readback confirms persistence",
+        "AND failed readback prevents a completion claim"
+      ]
+    },
+    {
+      "requirement": "Passive observability research",
+      "name": "Synthetic passive measurement",
+      "given": [
+        "synthetic diagnostic observations including missing events, duplicates and schema drift"
+      ],
+      "when": [
+        "a candidate projection is evaluated"
+      ],
+      "then": [
+        "replay is deterministic, coverage and drift are explicit, missing observations are unknown, and client duration is not called server inference latency",
+        "AND disallowed fields are excluded and no LLM inference calls are added"
+      ]
+    },
+    {
+      "requirement": "Passive observability research",
+      "name": "Unsupported signal",
+      "given": [
+        "a signal not exposed through supported observations"
+      ],
+      "when": [
+        "its availability is evaluated"
+      ],
+      "then": [
+        "the result remains unknown without extending collection authority"
+      ]
     }
   ],
   "contentHashes": {
-    "spec.md": "sha256:237e7e023708f3854f202a0e58476ec4b0ba7d2f0b2fdef855aee54ac1dd228f",
-    "verify.md": "sha256:6b7cd89d00f2f38d5d9bef4d5ca1cba0d36bf698961b401eb75bd3df38c13cc4"
+    "spec.md": "sha256:3c3418daa864d229d919e346c577186ec8e4050a0a8ae74df26da8355e1f43d1",
+    "verify.md": "sha256:4d74d3cc25ba510058065d82328409362eb9c388bc83a2444a783f68dd1b1484"
   },
   "generatedBy": "core"
 }
