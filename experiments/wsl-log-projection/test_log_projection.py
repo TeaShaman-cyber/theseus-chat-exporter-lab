@@ -57,6 +57,21 @@ class LogProjectionTests(unittest.TestCase):
                 self.assertEqual(classify(b'2026-12-02T15:00:04Z'+sep+b'[INFO] message\n')[1],'INFO')
         self.assertEqual(classify(b'2026-12-02T15:00:04Z :\t[INFO] message\n')[1],'UNKNOWN')
 
+    def test_multiple_publication_batches_and_nulls(self):
+        with tempfile.TemporaryDirectory() as td:
+            base=Path(td)
+            obs={'schema_version':1,'files':[('a',None,None,'unreadable')],
+                 'events':[('a',i,None,'UNKNOWN','','unknown_header') for i in range(1,1026)],
+                 'file_limit_reached':False,'directory_errors':0}
+            receipt=publish(obs,base/'out')
+            self.assertEqual(receipt['rows'],{'source_files':1,'events':1025})
+            with duckdb.connect(str(base/'out'/'diagnostics.duckdb'),read_only=True) as db:
+                self.assertEqual(db.execute('select * from events order by line_no').fetchall(),obs['events'])
+                self.assertEqual(db.execute('select * from source_files').fetchall(),obs['files'])
+            obs['events']=[*obs['events'],obs['events'][0]]
+            with self.assertRaises(duckdb.ConstraintException):
+                publish(obs,base/'duplicate')
+
     def test_replay_and_privacy(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d)/'logs'
