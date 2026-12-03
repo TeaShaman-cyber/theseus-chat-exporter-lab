@@ -1,0 +1,224 @@
+{
+  "name": "diagnostic-output-custody",
+  "createdAt": "2026-12-03T19:48:06.718Z",
+  "description": "Defensive local output custody and bounded parsing, #19 #21",
+  "schema": {
+    "name": "schema-std",
+    "version": 1
+  },
+  "specIds": [
+    "default:export/core"
+  ],
+  "artifacts": [
+    {
+      "type": "proposal",
+      "optional": false,
+      "requires": [],
+      "state": "complete",
+      "files": [
+        {
+          "key": "proposal",
+          "filename": "proposal.md",
+          "state": "complete",
+          "validatedHash": "sha256:0b4d9ab47378f8842cefb5431d69303928226ba8ebf82cc524405a83cb986d81"
+        }
+      ]
+    },
+    {
+      "type": "specs",
+      "optional": false,
+      "requires": [
+        "proposal"
+      ],
+      "state": "complete",
+      "files": [
+        {
+          "key": "default:export/core",
+          "filename": "deltas/default/export/core/spec.md.delta.yaml",
+          "state": "complete",
+          "validatedHash": "sha256:0cfcb054ce8af5f761774ce1f6da9f1e42745ca63814ec2e5430c5907799a79a"
+        }
+      ]
+    },
+    {
+      "type": "verify",
+      "optional": false,
+      "requires": [
+        "specs"
+      ],
+      "state": "complete",
+      "files": [
+        {
+          "key": "default:export/core",
+          "filename": "deltas/default/export/core/verify.md.delta.yaml",
+          "state": "complete",
+          "validatedHash": "sha256:a10023ff62abdb36077826b913b9f492c60a600b2a3aeae1d8f4dc2fb3f8dae5"
+        }
+      ]
+    },
+    {
+      "type": "design",
+      "optional": false,
+      "requires": [
+        "proposal",
+        "specs",
+        "verify"
+      ],
+      "state": "complete",
+      "files": [
+        {
+          "key": "design",
+          "filename": "design.md",
+          "state": "complete",
+          "validatedHash": "sha256:0195f98f886e8ceed81ee4564ea2af8edccf8d171692ec95a4050b8743ab8b19"
+        }
+      ]
+    },
+    {
+      "type": "tasks",
+      "optional": false,
+      "requires": [
+        "specs",
+        "design"
+      ],
+      "state": "complete",
+      "files": [
+        {
+          "key": "tasks",
+          "filename": "tasks.md",
+          "state": "complete",
+          "validatedHash": "sha256:2193fd5b584b8d0b38d05cdbb5f450a5d47ea9e8061803f26643fa37ccf01dec"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "type": "created",
+      "at": "2026-12-03T19:48:06.718Z",
+      "by": {
+        "name": "Theseus research agent",
+        "email": "theseus-research-agent@users.noreply.github.com"
+      },
+      "specIds": [
+        "default:export/core"
+      ],
+      "schemaName": "schema-std",
+      "schemaVersion": 1
+    },
+    {
+      "type": "artifacts-synced",
+      "at": "2026-12-03T19:48:06.744Z",
+      "by": {
+        "name": "specd",
+        "email": "system@getspecd.dev"
+      },
+      "typesAdded": [
+        "proposal",
+        "specs",
+        "verify",
+        "design",
+        "tasks"
+      ],
+      "typesRemoved": [],
+      "filesAdded": [
+        {
+          "type": "proposal",
+          "key": "proposal"
+        },
+        {
+          "type": "specs",
+          "key": "default:export/core"
+        },
+        {
+          "type": "verify",
+          "key": "default:export/core"
+        },
+        {
+          "type": "design",
+          "key": "design"
+        },
+        {
+          "type": "tasks",
+          "key": "tasks"
+        }
+      ],
+      "filesRemoved": []
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-12-03T19:48:26.652Z",
+      "by": {
+        "name": "Theseus research agent",
+        "email": "theseus-research-agent@users.noreply.github.com"
+      },
+      "from": "drafting",
+      "to": "designing"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-12-03T19:48:53.817Z",
+      "by": {
+        "name": "Theseus research agent",
+        "email": "theseus-research-agent@users.noreply.github.com"
+      },
+      "from": "designing",
+      "to": "ready"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-12-03T19:48:54.537Z",
+      "by": {
+        "name": "Theseus research agent",
+        "email": "theseus-research-agent@users.noreply.github.com"
+      },
+      "from": "ready",
+      "to": "implementing"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-12-03T19:50:41.423Z",
+      "by": {
+        "name": "Theseus research agent",
+        "email": "theseus-research-agent@users.noreply.github.com"
+      },
+      "from": "implementing",
+      "to": "verifying"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-12-03T19:50:41.800Z",
+      "by": {
+        "name": "Theseus research agent",
+        "email": "theseus-research-agent@users.noreply.github.com"
+      },
+      "from": "verifying",
+      "to": "done"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-12-03T19:50:42.273Z",
+      "by": {
+        "name": "Theseus research agent",
+        "email": "theseus-research-agent@users.noreply.github.com"
+      },
+      "from": "done",
+      "to": "archivable"
+    },
+    {
+      "type": "transitioned",
+      "at": "2026-12-03T19:50:42.639Z",
+      "by": {
+        "name": "Theseus research agent",
+        "email": "theseus-research-agent@users.noreply.github.com"
+      },
+      "from": "archivable",
+      "to": "archiving"
+    }
+  ],
+  "archivedAt": "2026-12-03T19:50:42.705Z",
+  "archivedBy": {
+    "name": "Theseus research agent",
+    "email": "theseus-research-agent@users.noreply.github.com"
+  }
+}

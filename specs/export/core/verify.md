@@ -30,6 +30,29 @@
 - **WHEN** evidence is evaluated
 - **THEN** uncertainty remains explicit and no authoritative complete history is asserted
 
+### Requirement: Bounded diagnostic projection
+
+#### Scenario: Exact row limit and overflow
+
+- **GIVEN** synthetic empty, exact-cap and over-cap diagnostic files with and without a final newline
+- **WHEN** the bounded scan runs
+- **THEN** only materialized rows count, exact-cap inputs succeed and over-cap inputs fail before publication
+
+### Requirement: Private diagnostic output custody
+
+#### Scenario: Private output and rollback
+
+- **GIVEN** synthetic observations and private, shared, symlinked and invalid output destinations
+- **WHEN** a snapshot or refresh is attempted
+- **THEN** only permitted private destinations receive output and rejected destinations are unchanged
+- **AND** verified refresh retains atomic replacement and the previous good database on failure
+
+#### Scenario: Header grammar
+
+- **GIVEN** synthetic valid and invalid diagnostic headers with varied separators
+- **WHEN** classified
+- **THEN** grammar and allowlisted metadata are unchanged and separator processing does not require backtracking
+
 ### Requirement: Reproducible verification
 
 #### Scenario: An analysis was not executed

@@ -19,6 +19,8 @@ for d in experiments/wsl-*; do
   compgen -G "$d/test_*.py" >/dev/null
   (cd "$d"; "$python" -m coverage run --append --include='*/experiments/wsl-*/*.py' -m unittest discover -p 'test_*.py')
 done
+# Preserve diagnostic runtime checks under optimized Python as well.
+(cd experiments/wsl-log-projection; "$python" -O -m unittest -v test_log_projection test_refresh_diagnostics)
 "$python" -m coverage json --omit='*/test_*.py' -o "$out/coverage.json"
 "$python" -m coverage xml --omit='*/test_*.py' -o "$out/coverage.xml"
 "$python" qa/python_crap.py "$out/coverage.json" "$out/python-crap.csv"

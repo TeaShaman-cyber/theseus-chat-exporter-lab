@@ -18,6 +18,18 @@
       ]
     },
     {
+      "requirement": "Bounded diagnostic projection",
+      "rules": [
+        "A local diagnostic scan MUST accept up to 100000 materialized event rows, including empty lines terminated by a newline but excluding the nonexistent row after a final newline. It MUST reject larger projections without publishing a partial replacement."
+      ]
+    },
+    {
+      "requirement": "Private diagnostic output custody",
+      "rules": [
+        "Local diagnostic output MUST be confined to an explicitly selected existing private operator-owned parent directory, without symlinked parent components or nonregular existing database destinations. New snapshot directories MUST NOT overwrite existing paths; refresh MUST preserve the last good regular database until a verified replacement is ready. Source files MUST remain untouched. Header parsing MUST use bounded non-backtracking separators with unchanged accepted grammar. The private parent is a trusted same-user workspace, not a sandbox against malicious processes of that user."
+      ]
+    },
+    {
       "requirement": "Reproducible verification",
       "rules": [
         "Changes MUST have requirement-linked verification. Go tests, race detector, vet, mutation witnesses and advisory CRAP reports MUST distinguish measured results from unknowns. Sonar analysis MUST NOT be claimed successful merely because configuration exists."
@@ -111,6 +123,46 @@
       ],
       "then": [
         "uncertainty remains explicit and no authoritative complete history is asserted"
+      ]
+    },
+    {
+      "requirement": "Bounded diagnostic projection",
+      "name": "Exact row limit and overflow",
+      "given": [
+        "synthetic empty, exact-cap and over-cap diagnostic files with and without a final newline"
+      ],
+      "when": [
+        "the bounded scan runs"
+      ],
+      "then": [
+        "only materialized rows count, exact-cap inputs succeed and over-cap inputs fail before publication"
+      ]
+    },
+    {
+      "requirement": "Private diagnostic output custody",
+      "name": "Private output and rollback",
+      "given": [
+        "synthetic observations and private, shared, symlinked and invalid output destinations"
+      ],
+      "when": [
+        "a snapshot or refresh is attempted"
+      ],
+      "then": [
+        "only permitted private destinations receive output and rejected destinations are unchanged",
+        "AND verified refresh retains atomic replacement and the previous good database on failure"
+      ]
+    },
+    {
+      "requirement": "Private diagnostic output custody",
+      "name": "Header grammar",
+      "given": [
+        "synthetic valid and invalid diagnostic headers with varied separators"
+      ],
+      "when": [
+        "classified"
+      ],
+      "then": [
+        "grammar and allowlisted metadata are unchanged and separator processing does not require backtracking"
       ]
     },
     {
@@ -264,8 +316,8 @@
     }
   ],
   "contentHashes": {
-    "spec.md": "sha256:8c8adfb63ee109de97e78901003b43a6485a5650b3bbda525b22af55ab709cc3",
-    "verify.md": "sha256:5277eb0e8087c20f570bedea5eaf5c2d428d7ba2fb35b906e89d8ea94f33f015"
+    "spec.md": "sha256:a4199929c7a44920e47b94499bec60d7e2ae1b2bdd2be9b0c95b5d873898bbdf",
+    "verify.md": "sha256:ff5b43920eba621f65736e41a703b8973f1a7a5f236b6226217144609c8051a9"
   },
   "generatedBy": "core"
 }

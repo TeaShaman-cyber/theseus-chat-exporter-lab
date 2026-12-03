@@ -1,0 +1,11 @@
+[Unit]
+Description=Periodically refresh local desktop diagnostics
+
+[Timer]
+OnActiveSec=3s
+OnUnitInactiveSec=5min
+AccuracySec=1s
+Unit=theseus-chatgpt-diagnostics.service
+
+[Install]
+WantedBy=timers.target
