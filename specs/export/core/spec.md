@@ -37,3 +37,7 @@ Go MUST be the primary implementation language for maintained recurring research
 ### Requirement: Explicit polyglot QA scope
 
 QA MUST enumerate project-owned implementation and research modules by language and role, including retained Python and separate Go modules, with explicit exclusions. CRAP MUST be reported per function with identified language, complexity and coverage basis, exact source revision and explicit UNKNOWN for unmatched coverage. CRAP remains advisory and MUST NOT combine incompatible coverage measures without labels. Sonar analysis MUST use project-specific source/test scope and available coverage imports, distinguish measured and excluded code, and report actual quality gate evidence separately from scan success. Existing Go graph risk overlays MUST remain intact; no Python graph coverage may be inferred from Go results.
+
+### Requirement: QA toolchain continuity
+
+The QA contour MUST record the applicable existing project-family tools, pinned versions, invocation scope, acceptance status and explicit exclusions or adoption debt. Tracked Python MUST pass a pinned static correctness lint before fixture acceptance. Prefer reusable static checks over bespoke tests for the same static property; preserve behavioral and mutation tests for runtime contracts. Generated or hash-bound artifacts MUST NOT be reformatted indiscriminately. New language or scope additions MUST update the QA census rather than silently bypassing the established contour.

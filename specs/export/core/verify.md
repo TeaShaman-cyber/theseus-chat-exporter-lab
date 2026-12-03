@@ -106,3 +106,12 @@
 - **GIVEN** a function without matched coverage or an unavailable analysis
 - **WHEN** a quality receipt is produced
 - **THEN** it remains UNKNOWN rather than zero or passing
+
+### Requirement: QA toolchain continuity
+
+#### Scenario: Static correctness and reuse
+
+- **GIVEN** tracked Python and a known reusable static lint profile
+- **WHEN** fixture QA runs
+- **THEN** the pinned lint checks the tracked Python and a nonzero result prevents acceptance
+- **AND** the QA contour identifies adopted and pending tools, their scope, and generated artifact exclusions
