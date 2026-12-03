@@ -23,6 +23,22 @@ class LogProjectionTests(unittest.TestCase):
         self.assertEqual(classify(b'x'*65537)[3],'oversize')
         self.assertEqual(classify(b'2026-12-02T15:00:04Z [error] unfinished')[3],'incomplete')
 
+    def test_exact_row_limit(self):
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            log=root/'a.log'
+            for ending in (b'\n',b''):
+                with self.subTest(ending=ending):
+                    log.write_bytes(b'x\n'*99999+b'x'+ending)
+                    self.assertEqual(len(scan(root)['events']),100000)
+                    log.write_bytes(b'x\n'*100000+b'x'+ending)
+                    with self.assertRaisesRegex(RuntimeError,'row limit'):
+                        scan(root)
+            log.write_bytes(b'')
+            self.assertEqual(scan(root)['events'],[])
+            log.write_bytes(b'\n')
+            self.assertEqual(len(scan(root)['events']),1)
+
     def test_replay_and_privacy(self):
         with tempfile.TemporaryDirectory() as d:
             root=Path(d)/'logs'

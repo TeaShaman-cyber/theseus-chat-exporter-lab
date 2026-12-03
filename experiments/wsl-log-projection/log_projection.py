@@ -90,7 +90,7 @@ def scan(root):
                 remaining-=len(data)
                 state='stable_read' if (before.st_size,before.st_mtime_ns)==(after.st_size,after.st_mtime_ns) and len(data)==before.st_size else 'changed_during_read'
                 files.append((sid,digest(data),len(data),state))
-                if len(events)+data.count(b'\n')+1>100000:
+                if len(events)+data.count(b'\n')+bool(data and not data.endswith(b'\n'))>100000:
                     raise RuntimeError('diagnostic row limit exceeded')
                 lines=data.split(b'\n')
                 for i,line in enumerate(lines[:-1],1):

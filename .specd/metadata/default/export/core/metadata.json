@@ -18,6 +18,12 @@
       ]
     },
     {
+      "requirement": "Bounded diagnostic projection",
+      "rules": [
+        "A local diagnostic scan MUST accept up to 100000 materialized event rows, including empty lines terminated by a newline but excluding the nonexistent row after a final newline. It MUST reject larger projections without publishing a partial replacement."
+      ]
+    },
+    {
       "requirement": "Reproducible verification",
       "rules": [
         "Changes MUST have requirement-linked verification. Go tests, race detector, vet, mutation witnesses and advisory CRAP reports MUST distinguish measured results from unknowns. Sonar analysis MUST NOT be claimed successful merely because configuration exists."
@@ -65,6 +71,19 @@
       ]
     },
     {
+      "requirement": "Bounded diagnostic projection",
+      "name": "Exact row limit and overflow",
+      "given": [
+        "synthetic empty, exact-cap and over-cap diagnostic files with and without a final newline"
+      ],
+      "when": [
+        "the bounded scan runs"
+      ],
+      "then": [
+        "only materialized rows count, exact-cap inputs succeed and over-cap inputs fail before publication"
+      ]
+    },
+    {
       "requirement": "Reproducible verification",
       "name": "An analysis was not executed",
       "given": [
@@ -79,8 +98,8 @@
     }
   ],
   "contentHashes": {
-    "spec.md": "sha256:385c181a8195755f08b1616fd2ded6327a73f3f2f02aecbfd97abd4c7d98fc4c",
-    "verify.md": "sha256:347380d08c1ab212e9889e47c6de41dc389f5b71986642ad8fb9ab18da0f326e"
+    "spec.md": "sha256:237e7e023708f3854f202a0e58476ec4b0ba7d2f0b2fdef855aee54ac1dd228f",
+    "verify.md": "sha256:6b7cd89d00f2f38d5d9bef4d5ca1cba0d36bf698961b401eb75bd3df38c13cc4"
   },
   "generatedBy": "core"
 }

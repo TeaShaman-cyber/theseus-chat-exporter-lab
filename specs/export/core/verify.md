@@ -24,6 +24,14 @@
 - **WHEN** evidence is evaluated
 - **THEN** uncertainty remains explicit and no authoritative complete history is asserted
 
+### Requirement: Bounded diagnostic projection
+
+#### Scenario: Exact row limit and overflow
+
+- **GIVEN** synthetic empty, exact-cap and over-cap diagnostic files with and without a final newline
+- **WHEN** the bounded scan runs
+- **THEN** only materialized rows count, exact-cap inputs succeed and over-cap inputs fail before publication
+
 ### Requirement: Reproducible verification
 
 #### Scenario: An analysis was not executed

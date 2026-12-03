@@ -1,0 +1,16 @@
+- op: added
+  position:
+    parent:
+      type: section
+      matches: '^Requirements$'
+    after:
+      type: section
+      matches: '^Requirement: Evidence identity and incompleteness$'
+  content: |
+    ### Requirement: Bounded diagnostic projection
+
+    #### Scenario: Exact row limit and overflow
+
+    - **GIVEN** synthetic empty, exact-cap and over-cap diagnostic files with and without a final newline
+    - **WHEN** the bounded scan runs
+    - **THEN** only materialized rows count, exact-cap inputs succeed and over-cap inputs fail before publication
