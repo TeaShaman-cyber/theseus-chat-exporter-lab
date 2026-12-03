@@ -2,6 +2,8 @@
 
 Research laboratory for the official ChatGPT client: architecture, local data storage, availability and completeness of conversation-history evidence, and observable reliability. The motivating question is whether a supported or explicitly supplied source of history could reduce Session Search acquisition lag. A working exporter, replacement client and production synchronization are not deliverables. Negative or UNKNOWN findings are valid results.
 
+**Upstream-first:** Prefer supported, documented access to the user's own conversation-history evidence and useful diagnostic telemetry. A verified upstream interface or improvement that resolves a research gap is a successful outcome. Diagnostic collectors, resource measurements, QA and standalone Codex comparisons serve the primary desktop research questions, not separate project goals. See the [core specification](specs/export/core/spec.md) and [goal-continuity decision #28](https://github.com/TeaShaman-cyber/theseus-chat-exporter-lab/issues/28).
+
 ## Research methods
 
 Prefer public source where available. Use version-pinned, read-only static analysis (including disassembly where appropriate), deterministic local DuckDB/Parquet projections, synthetic controls, and ordinary client diagnostics. Record source identity, reproducibility conditions, evidence limits and hypotheses separately. Static structure is not proof of runtime behavior or completeness.

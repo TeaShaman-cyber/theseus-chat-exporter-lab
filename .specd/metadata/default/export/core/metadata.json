@@ -12,6 +12,12 @@
       ]
     },
     {
+      "requirement": "Desktop research goal continuity and upstream-first outcome",
+      "rules": [
+        "The primary research object MUST remain the ordinary official ChatGPT desktop client: its architecture, supported availability and completeness of the user's own conversation-history evidence, and useful diagnostic telemetry. Evaluate potential relevance to Session Search and the observatory as research questions. Prefer supported, documented access and explicitly supplied offline evidence within the existing source boundary. Diagnostic projections, resource measurements, QA, tooling and standalone Codex comparisons MUST serve a specific primary research question rather than replace it. Each iteration MUST identify the primary question advanced, the evidence gap and the next unresolved question or disposition. Further auxiliary work MUST have a demonstrated research need. Prefer a documented, supported upstream interface or improvement to a parallel client or ongoing workaround; a verified upstream resolution is a successful research outcome. Prepare reproducible reports, interface proposals or patches for appropriate open-source components when justified; external submission remains separately authorized. No new access, acquisition, deployment, synchronization or publication authority follows from this requirement."
+      ]
+    },
+    {
       "requirement": "Evidence identity and incompleteness",
       "rules": [
         "Every accepted observation MUST carry a source identifier, conversation identifier and message identifier when known. Unknown identity or incomplete coverage MUST remain explicit and MUST NOT be promoted to authoritative complete history. Exact duplicate observations MUST NOT multiply logical messages; conflicting observations MUST NOT be silently overwritten."
@@ -97,6 +103,34 @@
       ],
       "then": [
         "the method remains read-only and excludes private protocols, protection bypass, credentials, automated history extraction and production ingestion"
+      ]
+    },
+    {
+      "requirement": "Desktop research goal continuity and upstream-first outcome",
+      "name": "Auxiliary work competes with the primary question",
+      "given": [
+        "a pending desktop architecture or supported history-evidence question and a working diagnostic or QA instrument"
+      ],
+      "when": [
+        "an agent selects the next research iteration"
+      ],
+      "then": [
+        "it advances the primary desktop question or records a concrete evidence-based reason the auxiliary work is necessary",
+        "AND standalone Codex, resource monitoring or QA activity is not reported as completion of the primary research question"
+      ]
+    },
+    {
+      "requirement": "Desktop research goal continuity and upstream-first outcome",
+      "name": "Supported upstream resolution",
+      "given": [
+        "a reproducible gap in supported user-history access or diagnostic telemetry"
+      ],
+      "when": [
+        "the research evaluates remedies"
+      ],
+      "then": [
+        "it prefers a supported upstream interface or improvement and recognizes a verified upstream resolution as success",
+        "AND candidate evidence and patches respect the existing source and privacy boundary, and external submission remains separately authorized"
       ]
     },
     {
@@ -316,8 +350,8 @@
     }
   ],
   "contentHashes": {
-    "spec.md": "sha256:a4199929c7a44920e47b94499bec60d7e2ae1b2bdd2be9b0c95b5d873898bbdf",
-    "verify.md": "sha256:ff5b43920eba621f65736e41a703b8973f1a7a5f236b6226217144609c8051a9"
+    "spec.md": "sha256:e09077d28b48bd4ecfba8905ab82efe77ae73c89c0f14a23cbfb274ca6e061d4",
+    "verify.md": "sha256:a047386478dd2348e940f2673e6ad30023efc01bc7c7dfa65c0a37681bb94101"
   },
   "generatedBy": "core"
 }
