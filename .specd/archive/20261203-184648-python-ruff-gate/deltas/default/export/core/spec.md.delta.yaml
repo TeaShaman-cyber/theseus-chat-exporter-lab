@@ -1,0 +1,12 @@
+- op: added
+  position:
+    parent:
+      type: section
+      matches: '^Requirements$'
+    after:
+      type: section
+      matches: '^Requirement: Explicit polyglot QA scope$'
+  content: |
+    ### Requirement: QA toolchain continuity
+
+    The QA contour MUST record the applicable existing project-family tools, pinned versions, invocation scope, acceptance status and explicit exclusions or adoption debt. Tracked Python MUST pass a pinned static correctness lint before fixture acceptance. Prefer reusable static checks over bespoke tests for the same static property; preserve behavioral and mutation tests for runtime contracts. Generated or hash-bound artifacts MUST NOT be reformatted indiscriminately. New language or scope additions MUST update the QA census rather than silently bypassing the established contour.

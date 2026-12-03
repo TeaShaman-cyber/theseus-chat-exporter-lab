@@ -11,6 +11,8 @@ mkdir -p "$out"
 export COVERAGE_FILE="$out/coverage-data"
 export PYTHONDONTWRITEBYTECODE=1
 export PYTHONPATH="$root/experiments/wsl-semantic:$root/experiments/wsl-search"
+# Reuse cookbook static correctness checks, not handwritten lint tests.
+git ls-files -z '*.py' | xargs -0 -r "$python" -m ruff check --select E9,F63,F7,F82
 "$python" -m unittest discover -s qa -p test_python_crap.py
 for d in experiments/wsl-*; do
   test -d "$d"
