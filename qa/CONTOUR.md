@@ -27,9 +27,11 @@ The codegraph output is derived, scoped to build-selected source functions and e
 | Python typing | No mypy/pyright/ty gate verified | Choose and baseline a maintained subset |
 | Python mutation/property | Not adopted | 1f916-client mutmut 3.8.0, Hypothesis 6.168.0, cookbook reusable workflows; adapt pins to Python 3.12 |
 | Go mutation/fuzz | 13 core and 8 portable curated mutants killed; two native fuzz targets | Existing CI, not exhaustive mutation score |
-| CRAP and Sonar | Go core plus five WSL Python modules; exact-revision Python coverage import | Separate portable Go module and pending diagnostic branch still need integration |
+| CRAP and Sonar | Go core plus five WSL Python modules; exact-revision Python coverage import | Separate portable Go module now has independent CRAP/coverage artifact; Sonar import and pending diagnostic branch still need integration |
 | Biome / JSON | No JS/TS tracked; 17 JSON files at baseline mostly generated SpecD and package locks; no Biome gate | Dreaming Worker / Session Search; classify authored JSON before linting, never blindly format hashed artifacts |
 | JSON runtime conformance | Strict Go fixtures exist, independent corpus not yet integrated | Dreaming Worker pinned JSONTestSuite at 1ef36fa01286573e846ac449e8683f8833c5b26a; apply explicit parser policy |
 | Shell static checks | Shellcheck/shfmt not verified as CI gates | Cookbook dev check; adopt with shell scope census |
 
 Evidence and donor revisions: #23 comment 7388655906. Do not equate absence of findings in one scope with whole-repository quality. Keep language-specific reports separate. Static checks do not replace behavioral tests. No raw client artifacts in QA.
+
+Portable Go QA (#23): the same pinned `qa/crap.py` accepts explicit source roots (defaults unchanged for core graph consumer). CI runs the existing offline module race tests with coverage and publishes `portable-go-quality-<revision>` with module, revision and metric basis. Blank coverage/CRAP is UNKNOWN, not zero. Portable Go report is distinct from core graph evidence; Sonar import for this module is still pending. No new runtime or collection capability.
