@@ -1,0 +1,12 @@
+- op: added
+  position:
+    parent:
+      type: section
+      matches: '^Requirements$'
+    after:
+      type: section
+      matches: '^Requirement: Offline source boundary$'
+  content: |
+    ### Requirement: Desktop research goal continuity and upstream-first outcome
+
+    The primary research object MUST remain the ordinary official ChatGPT desktop client: its architecture, supported availability and completeness of the user's own conversation-history evidence, and useful diagnostic telemetry. Evaluate potential relevance to Session Search and the observatory as research questions. Prefer supported, documented access and explicitly supplied offline evidence within the existing source boundary. Diagnostic projections, resource measurements, QA, tooling and standalone Codex comparisons MUST serve a specific primary research question rather than replace it. Each iteration MUST identify the primary question advanced, the evidence gap and the next unresolved question or disposition. Further auxiliary work MUST have a demonstrated research need. Prefer a documented, supported upstream interface or improvement to a parallel client or ongoing workaround; a verified upstream resolution is a successful research outcome. Prepare reproducible reports, interface proposals or patches for appropriate open-source components when justified; external submission remains separately authorized. No new access, acquisition, deployment, synchronization or publication authority follows from this requirement.

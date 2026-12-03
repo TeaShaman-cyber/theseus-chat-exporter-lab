@@ -16,6 +16,22 @@
 - **WHEN** research evaluates it
 - **THEN** the method remains read-only and excludes private protocols, protection bypass, credentials, automated history extraction and production ingestion
 
+### Requirement: Desktop research goal continuity and upstream-first outcome
+
+#### Scenario: Auxiliary work competes with the primary question
+
+- **GIVEN** a pending desktop architecture or supported history-evidence question and a working diagnostic or QA instrument
+- **WHEN** an agent selects the next research iteration
+- **THEN** it advances the primary desktop question or records a concrete evidence-based reason the auxiliary work is necessary
+- **AND** standalone Codex, resource monitoring or QA activity is not reported as completion of the primary research question
+
+#### Scenario: Supported upstream resolution
+
+- **GIVEN** a reproducible gap in supported user-history access or diagnostic telemetry
+- **WHEN** the research evaluates remedies
+- **THEN** it prefers a supported upstream interface or improvement and recognizes a verified upstream resolution as success
+- **AND** candidate evidence and patches respect the existing source and privacy boundary, and external submission remains separately authorized
+
 ### Requirement: Evidence identity and incompleteness
 
 #### Scenario: Repeated observation
