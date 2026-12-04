@@ -1,8 +1,8 @@
 # Theseus ChatGPT Client Research Lab
 
-Research laboratory for the official ChatGPT client: architecture, local data storage, availability and completeness of conversation-history evidence, and observable reliability. The motivating question is whether a supported or explicitly supplied source of history could reduce Session Search acquisition lag. A working exporter, replacement client and production synchronization are not deliverables. Negative or UNKNOWN findings are valid results.
+Read [GOAL.md](GOAL.md) first. The research deliverable is new, reproducible evidence of structured conversation history and interaction-linked telemetry from the ordinary official desktop ChatGPT client, independently of presentation. A production exporter, replacement client and production synchronization are not deliverables. UNKNOWN is a limitation, not success; a negative result must discriminate between hypotheses.
 
-**Upstream-first:** Prefer supported, documented access to the user's own conversation-history evidence and useful diagnostic telemetry. A verified upstream interface or improvement that resolves a research gap is a successful outcome. Diagnostic collectors, resource measurements, QA and standalone Codex comparisons serve the primary desktop research questions, not separate project goals. See the [core specification](specs/export/core/spec.md) and [goal-continuity decision #28](https://github.com/TeaShaman-cyber/theseus-chat-exporter-lab/issues/28).
+**Upstream-first:** Prefer supported, documented access and explicitly supplied evidence. A verified upstream resolution is success. Session Search consumes history, telemetry destinations remain open, and Public Observatory supplies independent research context. RESONEO is a knowledge donor, not an implementation target. Discretionary QA, CI and tooling work is frozen; existing acceptance checks remain. See the [core specification](specs/export/core/spec.md) and [goal-first correction #30](https://github.com/TeaShaman-cyber/theseus-chat-exporter-lab/issues/30).
 
 ## Research methods
 

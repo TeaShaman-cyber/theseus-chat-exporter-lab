@@ -1,0 +1,57 @@
+- op: modified
+  selector:
+    type: section
+    matches: '^Requirement: Desktop research goal continuity and upstream-first outcome$'
+  content: |
+    #### Scenario: Green process without evidence
+
+    - **GIVEN** a pending desktop evidence question and a completed QA or journal task
+    - **WHEN** no new observation satisfies the current probe criterion
+    - **THEN** the primary research question remains unresolved; PASS is not reported
+    - **AND** discretionary infrastructure changes remain frozen
+
+    #### Scenario: Discriminating probe
+
+    - **GIVEN** an available supported source, a stated hypothesis and an observable acceptance criterion with negative control
+    - **WHEN** a reproducible read-only probe runs
+    - **THEN** PASS requires verified new evidence satisfying that criterion, and NEGATIVE requires a tested counterexample
+    - **AND** a probe result alone does not establish complete history, telemetry coverage or production readiness
+    - **AND** no new SpecD change artifact is required merely to record the read-only experiment
+
+    #### Scenario: Blocked primary probe
+
+    - **GIVEN** the required source, capability, artifact or authority is unavailable
+    - **WHEN** the current probe cannot run or be independently verified
+    - **THEN** it records BLOCKED and the exact missing prerequisite rather than claiming progress or switching to a neighboring task
+    - **AND** no alternative route may evade an access or safety restriction
+
+    #### Scenario: Supported upstream resolution
+
+    - **GIVEN** a reproducible gap in supported user-history access or diagnostic telemetry
+    - **WHEN** the research evaluates remedies
+    - **THEN** a verified supported upstream resolution is success
+    - **AND** candidate evidence and proposals respect the existing source and privacy boundary, and external submission remains separately authorized
+- op: modified
+  selector:
+    type: section
+    matches: '^Requirement: Research evidence and upstream defects$'
+  content: |
+    #### Scenario: Inconclusive local observation
+
+    - **GIVEN** a version-pinned structural observation or diagnostic symptom
+    - **WHEN** runtime behavior or history completeness cannot be independently established
+    - **THEN** the report records UNKNOWN or BLOCKED without claiming research success
+    - **AND** an experiment that actually rejects a predeclared hypothesis may instead report NEGATIVE
+
+    #### Scenario: Candidate upstream defect
+
+    - **GIVEN** a repeatable defect observed in the official client
+    - **WHEN** a report is prepared for upstream
+    - **THEN** it includes version, environment, minimal reproduction, expected and actual results, and sanitized evidence
+    - **AND** unverified causes remain hypotheses and publication is a separate authorized action
+
+    #### Scenario: Conclusive research observation
+
+    - **GIVEN** a reproducible architecture or evidence finding
+    - **WHEN** a conclusion is reported
+    - **THEN** the exact source/client version, method, reproducibility conditions, evidence limits and unresolved questions are recorded

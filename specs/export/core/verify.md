@@ -18,19 +18,34 @@
 
 ### Requirement: Desktop research goal continuity and upstream-first outcome
 
-#### Scenario: Auxiliary work competes with the primary question
+#### Scenario: Green process without evidence
 
-- **GIVEN** a pending desktop architecture or supported history-evidence question and a working diagnostic or QA instrument
-- **WHEN** an agent selects the next research iteration
-- **THEN** it advances the primary desktop question or records a concrete evidence-based reason the auxiliary work is necessary
-- **AND** standalone Codex, resource monitoring or QA activity is not reported as completion of the primary research question
+- **GIVEN** a pending desktop evidence question and a completed QA or journal task
+- **WHEN** no new observation satisfies the current probe criterion
+- **THEN** the primary research question remains unresolved; PASS is not reported
+- **AND** discretionary infrastructure changes remain frozen
+
+#### Scenario: Discriminating probe
+
+- **GIVEN** an available supported source, a stated hypothesis and an observable acceptance criterion with negative control
+- **WHEN** a reproducible read-only probe runs
+- **THEN** PASS requires verified new evidence satisfying that criterion, and NEGATIVE requires a tested counterexample
+- **AND** a probe result alone does not establish complete history, telemetry coverage or production readiness
+- **AND** no new SpecD change artifact is required merely to record the read-only experiment
+
+#### Scenario: Blocked primary probe
+
+- **GIVEN** the required source, capability, artifact or authority is unavailable
+- **WHEN** the current probe cannot run or be independently verified
+- **THEN** it records BLOCKED and the exact missing prerequisite rather than claiming progress or switching to a neighboring task
+- **AND** no alternative route may evade an access or safety restriction
 
 #### Scenario: Supported upstream resolution
 
 - **GIVEN** a reproducible gap in supported user-history access or diagnostic telemetry
 - **WHEN** the research evaluates remedies
-- **THEN** it prefers a supported upstream interface or improvement and recognizes a verified upstream resolution as success
-- **AND** candidate evidence and patches respect the existing source and privacy boundary, and external submission remains separately authorized
+- **THEN** a verified supported upstream resolution is success
+- **AND** candidate evidence and proposals respect the existing source and privacy boundary, and external submission remains separately authorized
 
 ### Requirement: Evidence identity and incompleteness
 
@@ -83,7 +98,8 @@
 
 - **GIVEN** a version-pinned structural observation or diagnostic symptom
 - **WHEN** runtime behavior or history completeness cannot be independently established
-- **THEN** the report records the limitation and an UNKNOWN or negative finding without requiring exporter implementation
+- **THEN** the report records UNKNOWN or BLOCKED without claiming research success
+- **AND** an experiment that actually rejects a predeclared hypothesis may instead report NEGATIVE
 
 #### Scenario: Candidate upstream defect
 

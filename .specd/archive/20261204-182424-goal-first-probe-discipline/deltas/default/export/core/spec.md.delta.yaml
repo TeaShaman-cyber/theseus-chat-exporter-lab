@@ -1,0 +1,18 @@
+- op: modified
+  selector:
+    type: section
+    matches: '^Requirement: Desktop research goal continuity and upstream-first outcome$'
+  content: |
+    GOAL.md MUST be read before procedural instructions. The primary research objective is to identify and verify a source of structured history and interaction-linked telemetry in the ordinary official desktop ChatGPT client independently of visual presentation, within the existing source boundary. Session Search is a history consumer; telemetry destinations remain undecided, and the observatory is an independent research context. A verified supported upstream resolution is success.
+
+    Maintain one current decision-oriented probe in GOAL.md. Before execution, state the specific hypothesis, available source, actual reproducible action or command, and observable acceptance and negative control. Do not invent executable commands for unavailable capabilities. A PASS requires new reproducible evidence satisfying the predeclared criterion; a NEGATIVE requires a discriminating experiment that rejects its hypothesis; BLOCKED records the specific unavailable capability, evidence or authority and stops the current probe. UNKNOWN, journal publication, green QA, and infrastructure output alone MUST NOT be counted as advancement of the research objective. A blocker MUST NOT trigger unrelated work or evasion of restrictions. A probe may close without solving the primary question; preserve that distinction.
+
+    Freeze discretionary infrastructure, including QA, Sonar, CRAP, CI, and tooling enhancements, until the active evidence question is resolved or the owner explicitly changes priorities. Repair only a demonstrated failure that blocks the current authorized probe or required acceptance checks; retain existing checks. Read-only research probes do not require new SpecD change artifacts; changes to code or normative contracts retain the existing change lifecycle and appropriate verification. Reuse existing findings and instruments rather than repeat archive counts, resource measurements, standalone Codex studies or donor implementations without a new discriminating hypothesis.
+
+    Prepare reproducible reports or supported interface proposals when justified; external submission remains separately authorized. No new access, acquisition, deployment, synchronization or publication authority follows from this requirement.
+- op: modified
+  selector:
+    type: section
+    matches: '^Requirement: Research evidence and upstream defects$'
+  content: |
+    Every research conclusion MUST identify the exact client/source version, observation method, reproducibility conditions, evidence limits and unresolved questions. Prefer available public source; use read-only static analysis, including disassembly where appropriate, and deterministic local projections when justified by the research question. Static structure MUST NOT be treated as proof of runtime behavior or completeness. A discriminating negative result is valid evidence; UNKNOWN records a limitation, not research success. Defect reports MUST distinguish observed behavior from hypothesized cause, include expected and actual behavior and reproducible steps, and exclude private data and secrets. External submission requires separate authorization. Raw proprietary packages and private conversation data MUST remain outside Git and CI.
