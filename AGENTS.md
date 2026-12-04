@@ -1,20 +1,28 @@
+Read [GOAL.md](GOAL.md) before all other repository instructions.
+
 # Agent instructions
 
-Read specs/export/core/spec.md and verify.md before changes. Issue-first for substantial work. Use native SpecD 0.2.0 from tools/specd, schema-std 0.1.1; compile context, create change, complete and validate artifacts, and use CLI lifecycle transitions before implementation. Do not fabricate lifecycle state. TDD, exact-head QA, no silent data loss, no guessed identity. CRAP is advisory. Preserve raw provenance; derived snapshots are not canonical history. No live account access or automated extraction without separate authorization and policy review. No real histories in Git or CI.
+## Research first
 
-## Research objective
+Work on the one current probe in GOAL.md. Before executing, identify its hypothesis, permitted source, actual reproducible action or command, observable acceptance and negative control. Do not invent commands for unavailable capabilities. PASS requires new verified evidence; NEGATIVE requires a discriminating experiment; BLOCKED records the missing prerequisite and stops the probe. UNKNOWN, a journal write, a green CI run or infrastructure output alone is not research progress.
 
-Issue #16 supersedes the exporter and alternative-client objectives. Investigate the official client's architecture, local evidence availability and limitations, using the least invasive reproducible method that answers the research question. Prefer public source; use read-only static analysis and disassembly of non-sensitive components where appropriate. Ordinary diagnostic observation is allowed; do not reconstruct private authorized protocols, bypass protections, collect credentials or automate account-history extraction. Do not equate static structure with runtime proof. Record negative and UNKNOWN results as valid outcomes. Existing adapters are historical evidence tools; do not promote them to a live acquisition pipeline.
+Freeze discretionary QA, Sonar, CRAP, CI and tooling changes. Repair only a demonstrated failure blocking the current authorized probe or required acceptance checks. Keep existing checks intact. No repeated archive counts, resource measurements, standalone Codex comparisons or RESONEO implementation work without a new discriminating hypothesis. RESONEO is a knowledge donor only.
 
-**Goal continuity (#28):** The ordinary desktop ChatGPT client is the primary object. Each iteration identifies the architecture, supported user-history evidence, or telemetry question advanced, the evidence gap and the next unresolved question. Diagnostic collectors, QA, resource measurements and standalone Codex comparisons are subordinate methods; continue auxiliary work only for a demonstrated research need. Prefer supported upstream interfaces and improvements, including reproducible reports or patches for appropriate open-source components. A verified upstream resolution is success. See the core requirement "Desktop research goal continuity and upstream-first outcome"; existing authority boundaries and separate external-submission approval remain unchanged.
+The primary object is the ordinary official desktop client. Session Search consumes history; telemetry destinations remain undecided; Public Observatory supplies independent context. Prefer supported upstream sources. A verified upstream resolution is success. See the core requirement "Desktop research goal continuity and upstream-first outcome".
 
-For candidate upstream defects, preserve version, environment, minimal reproduction, expected/actual results and sanitized evidence. Keep unverified causes explicit; external publication requires separate authorization. Raw proprietary packages and private conversation data stay outside Git and CI.
+## Boundaries
+
+Prefer public source and read-only static analysis of non-sensitive components; ordinary local diagnostic observation is allowed. Do not reconstruct private authorized protocols, bypass protections, collect credentials or automate account-history extraction. Offline tools consume explicitly supplied local artifacts or synthetic fixtures. Preserve raw provenance, no silent data loss and no guessed identity. Do not equate static structure with runtime proof or derived snapshots with canonical history. No live account access or automated extraction without separate authorization and policy review; no new authority arises from this change. Raw proprietary packages, real histories, credentials and private logs stay outside Git and CI. Existing adapters are historical evidence tools, not an authorized live acquisition pipeline.
+
+For candidate upstream defects, preserve version, environment, minimal reproduction, expected/actual results and sanitized evidence. Keep unverified causes explicit; external publication requires separate authorization.
+
+## Change and verification discipline
+
+Read specs/export/core/spec.md and verify.md before changes. Issue-first for substantial work. Ordinary read-only probes do not require new SpecD artifacts. Changes to implementation or normative contracts use native SpecD 0.2.0 from tools/specd, schema-std 0.1.1: compile context, create change, complete and validate artifacts, and use CLI lifecycle transitions before implementation. Do not fabricate lifecycle state. TDD for behavioral changes, exact-head required QA, CRAP advisory. Existing acceptance checks are not weakened.
 
 ## Issues as the research journal
 
-GitHub Issues are the durable research journal; chat is a working surface, not the sole record. Reuse the relevant Issue for each research iteration (create one first for a new research line under the Project Contract).
-
-Before reporting an iteration as complete, record its research question, exact source/client and tool versions when relevant, method, observed results (including negative results and failed experiments), FACT / INFERENCE / HYPOTHESIS / UNKNOWN distinctions, limitations, verification evidence, and the next unresolved question or final disposition in that Issue. Link relevant commits, PRs and reproducible artifacts; keep private logs, conversation contents, secrets and proprietary raw data outside GitHub. Verify the journal write by readback and include the Issue or comment link in the user-facing result. If recording is blocked, state that explicitly; do not call the iteration complete. A chat summary or local-only artifact does not substitute for the Issue receipt. Do not close an ongoing research Issue merely because one experiment finished.
+GitHub Issues are the durable research journal. Reuse the relevant Issue; create one first for a new research line under the Project Contract. Record the hypothesis, criterion, exact source/client and tool versions when relevant, reproducible action, observations including failures, FACT / INFERENCE / HYPOTHESIS / UNKNOWN distinctions, limitations, independent verification and disposition. Link reproducible artifacts without private data. Verify the journal write by readback. A journal receipt does not prove research progress; failed readback blocks completion reporting. Do not close an ongoing research Issue merely because a probe finished.
 
 ## Language architecture and QA scope
 

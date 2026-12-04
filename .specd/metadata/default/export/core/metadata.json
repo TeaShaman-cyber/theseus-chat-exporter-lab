@@ -14,7 +14,7 @@
     {
       "requirement": "Desktop research goal continuity and upstream-first outcome",
       "rules": [
-        "The primary research object MUST remain the ordinary official ChatGPT desktop client: its architecture, supported availability and completeness of the user's own conversation-history evidence, and useful diagnostic telemetry. Evaluate potential relevance to Session Search and the observatory as research questions. Prefer supported, documented access and explicitly supplied offline evidence within the existing source boundary. Diagnostic projections, resource measurements, QA, tooling and standalone Codex comparisons MUST serve a specific primary research question rather than replace it. Each iteration MUST identify the primary question advanced, the evidence gap and the next unresolved question or disposition. Further auxiliary work MUST have a demonstrated research need. Prefer a documented, supported upstream interface or improvement to a parallel client or ongoing workaround; a verified upstream resolution is a successful research outcome. Prepare reproducible reports, interface proposals or patches for appropriate open-source components when justified; external submission remains separately authorized. No new access, acquisition, deployment, synchronization or publication authority follows from this requirement."
+        "GOAL.md MUST be read before procedural instructions. The primary research objective is to identify and verify a source of structured history and interaction-linked telemetry in the ordinary official desktop ChatGPT client independently of visual presentation, within the existing source boundary. Session Search is a history consumer; telemetry destinations remain undecided, and the observatory is an independent research context. A verified supported upstream resolution is success.\n\nMaintain one current decision-oriented probe in GOAL.md. Before execution, state the specific hypothesis, available source, actual reproducible action or command, and observable acceptance and negative control. Do not invent executable commands for unavailable capabilities. A PASS requires new reproducible evidence satisfying the predeclared criterion; a NEGATIVE requires a discriminating experiment that rejects its hypothesis; BLOCKED records the specific unavailable capability, evidence or authority and stops the current probe. UNKNOWN, journal publication, green QA, and infrastructure output alone MUST NOT be counted as advancement of the research objective. A blocker MUST NOT trigger unrelated work or evasion of restrictions. A probe may close without solving the primary question; preserve that distinction.\n\nFreeze discretionary infrastructure, including QA, Sonar, CRAP, CI, and tooling enhancements, until the active evidence question is resolved or the owner explicitly changes priorities. Repair only a demonstrated failure that blocks the current authorized probe or required acceptance checks; retain existing checks. Read-only research probes do not require new SpecD change artifacts; changes to code or normative contracts retain the existing change lifecycle and appropriate verification. Reuse existing findings and instruments rather than repeat archive counts, resource measurements, standalone Codex studies or donor implementations without a new discriminating hypothesis.\n\nPrepare reproducible reports or supported interface proposals when justified; external submission remains separately authorized. No new access, acquisition, deployment, synchronization or publication authority follows from this requirement."
       ]
     },
     {
@@ -44,7 +44,7 @@
     {
       "requirement": "Research evidence and upstream defects",
       "rules": [
-        "Every research conclusion MUST identify the exact client/source version, observation method, reproducibility conditions, evidence limits and unresolved questions. Prefer available public source; use read-only static analysis, including disassembly where appropriate, and deterministic local projections when justified by the research question. Static structure MUST NOT be treated as proof of runtime behavior or completeness. Negative and UNKNOWN findings are valid research outcomes. Defect reports MUST distinguish observed behavior from hypothesized cause, include expected and actual behavior and reproducible steps, and exclude private data and secrets. External submission requires separate authorization. Raw proprietary packages and private conversation data MUST remain outside Git and CI."
+        "Every research conclusion MUST identify the exact client/source version, observation method, reproducibility conditions, evidence limits and unresolved questions. Prefer available public source; use read-only static analysis, including disassembly where appropriate, and deterministic local projections when justified by the research question. Static structure MUST NOT be treated as proof of runtime behavior or completeness. A discriminating negative result is valid evidence; UNKNOWN records a limitation, not research success. Defect reports MUST distinguish observed behavior from hypothesized cause, include expected and actual behavior and reproducible steps, and exclude private data and secrets. External submission requires separate authorization. Raw proprietary packages and private conversation data MUST remain outside Git and CI."
       ]
     },
     {
@@ -107,16 +107,45 @@
     },
     {
       "requirement": "Desktop research goal continuity and upstream-first outcome",
-      "name": "Auxiliary work competes with the primary question",
+      "name": "Green process without evidence",
       "given": [
-        "a pending desktop architecture or supported history-evidence question and a working diagnostic or QA instrument"
+        "a pending desktop evidence question and a completed QA or journal task"
       ],
       "when": [
-        "an agent selects the next research iteration"
+        "no new observation satisfies the current probe criterion"
       ],
       "then": [
-        "it advances the primary desktop question or records a concrete evidence-based reason the auxiliary work is necessary",
-        "AND standalone Codex, resource monitoring or QA activity is not reported as completion of the primary research question"
+        "the primary research question remains unresolved; PASS is not reported",
+        "AND discretionary infrastructure changes remain frozen"
+      ]
+    },
+    {
+      "requirement": "Desktop research goal continuity and upstream-first outcome",
+      "name": "Discriminating probe",
+      "given": [
+        "an available supported source, a stated hypothesis and an observable acceptance criterion with negative control"
+      ],
+      "when": [
+        "a reproducible read-only probe runs"
+      ],
+      "then": [
+        "PASS requires verified new evidence satisfying that criterion, and NEGATIVE requires a tested counterexample",
+        "AND a probe result alone does not establish complete history, telemetry coverage or production readiness",
+        "AND no new SpecD change artifact is required merely to record the read-only experiment"
+      ]
+    },
+    {
+      "requirement": "Desktop research goal continuity and upstream-first outcome",
+      "name": "Blocked primary probe",
+      "given": [
+        "the required source, capability, artifact or authority is unavailable"
+      ],
+      "when": [
+        "the current probe cannot run or be independently verified"
+      ],
+      "then": [
+        "it records BLOCKED and the exact missing prerequisite rather than claiming progress or switching to a neighboring task",
+        "AND no alternative route may evade an access or safety restriction"
       ]
     },
     {
@@ -129,8 +158,8 @@
         "the research evaluates remedies"
       ],
       "then": [
-        "it prefers a supported upstream interface or improvement and recognizes a verified upstream resolution as success",
-        "AND candidate evidence and patches respect the existing source and privacy boundary, and external submission remains separately authorized"
+        "a verified supported upstream resolution is success",
+        "AND candidate evidence and proposals respect the existing source and privacy boundary, and external submission remains separately authorized"
       ]
     },
     {
@@ -222,7 +251,8 @@
         "runtime behavior or history completeness cannot be independently established"
       ],
       "then": [
-        "the report records the limitation and an UNKNOWN or negative finding without requiring exporter implementation"
+        "the report records UNKNOWN or BLOCKED without claiming research success",
+        "AND an experiment that actually rejects a predeclared hypothesis may instead report NEGATIVE"
       ]
     },
     {
@@ -350,8 +380,8 @@
     }
   ],
   "contentHashes": {
-    "spec.md": "sha256:e09077d28b48bd4ecfba8905ab82efe77ae73c89c0f14a23cbfb274ca6e061d4",
-    "verify.md": "sha256:a047386478dd2348e940f2673e6ad30023efc01bc7c7dfa65c0a37681bb94101"
+    "spec.md": "sha256:873b24d37fb7226024233e213559f21c7e12ec3f801271376c60d1b7cbba6998",
+    "verify.md": "sha256:f2c9e0cb344eebb70f6d12fcd8aa9f21a6be8daf7ad559102e600f5cc09a0fcc"
   },
   "generatedBy": "core"
 }
